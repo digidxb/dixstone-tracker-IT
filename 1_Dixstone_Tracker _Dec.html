@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dixstone IT</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f7f8fc;--sf:#fff;--sf2:#f0f3f9;--bd:#e4e9f2;--navy:#1A2D5A;--navy2:#253d78;--ac:#2b4fa8;--gold:#C9A84C;--warn:#d97706;--danger:#dc2626;--ok:#059669;--tx:#1a2030;--mu:#7a85a0;--fh:"Syne",sans-serif;--fb:"DM Sans",sans-serif;--fm:"DM Mono",monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);min-height:100vh;}
+/* HEADER */
+.hdr{background:var(--navy);padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);min-height:72px;}
+.hdr-l{display:flex;align-items:center;gap:16px;}
+.logo-box{background:#fff;border-radius:8px;padding:6px 14px;height:48px;display:flex;align-items:center;}
+.hd{width:1px;height:34px;background:rgba(255,255,255,.2);}
+.ht .s{font-family:var(--fh);font-size:10px;font-weight:600;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;display:block;}
+.ht .m{font-family:var(--fh);font-size:17px;font-weight:800;color:#fff;display:block;}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.conn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:5px 13px;font-size:11px;color:rgba(255,255,255,.85);font-family:var(--fm);}
+.cdot{width:7px;height:7px;border-radius:50%;background:#f87171;transition:background .3s;flex-shrink:0;}
+.stats{display:flex;gap:8px;}
+.sp{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:5px;}
+/* BODY */
+.bwrap{padding:22px 36px;max-width:1440px;margin:0 auto;}
+/* TABS */
+.tabs{display:flex;gap:3px;margin-bottom:20px;background:#fff;border-radius:10px;padding:4px;width:fit-content;border:1px solid var(--bd);box-shadow:0 1px 4px rgba(26,45,90,.07);}
+.tbtn{font-family:var(--fh);font-size:12px;font-weight:700;padding:8px 18px;border:none;border-radius:7px;cursor:pointer;background:transparent;color:var(--mu);transition:all .2s;}
+.tbtn.active{background:var(--navy);color:#fff;}
+.ov{background:#fff;border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;box-shadow:0 2px 12px rgba(26,45,90,.05);overflow:hidden;}
+.ov-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sf2);}
+.ov-h b{font-family:var(--fh);font-size:13px;color:var(--navy);}
+.ov-t{border:none;background:transparent;color:var(--mu);font-family:var(--fh);font-size:11px;font-weight:700;cursor:pointer;}
+.ov-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--bd);}
+.ov-c{background:#fff;padding:14px 16px;}
+.ov-c h5{font-family:var(--fm);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:6px;}
+.ov-big{font-family:var(--fh);font-size:30px;font-weight:800;color:var(--navy);line-height:1;}
+.ov-sub{font-size:11px;color:var(--mu);margin-left:6px;font-family:var(--fb);font-weight:400;}
+.ov-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.ov-chip{font-size:11px;border:1px solid var(--bd);background:var(--sf2);border-radius:999px;padding:3px 10px;color:var(--tx);white-space:nowrap;}
+.ov-chip b{font-family:var(--fh);color:var(--navy);margin-left:3px;}
+.ov-chip.off{background:rgba(201,168,76,.15);border-color:var(--gold);}
+.ov-chip.warn b{color:var(--danger);}
+.tb-ord{padding:8px 12px;opacity:.6;}
+.tf-sub{display:none;gap:3px;margin:-8px 0 20px;background:#fff;border-radius:10px;padding:4px;width:fit-content;max-width:100%;overflow-x:auto;border:1px solid var(--gold);align-items:center;}
+.tf-sub.show{display:flex;}
+.tf-stats{display:flex;gap:6px;margin-left:18px;padding-left:14px;border-left:1px solid var(--bd);align-items:center;}
+.tf-stats .sp{background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:4px 10px;font-size:11px;white-space:nowrap;border-radius:999px;display:flex;align-items:center;gap:5px;}
+.tf-lbl{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);padding:0 10px;white-space:nowrap;}
+.tabs.tb-edit{outline:2px dashed var(--gold);outline-offset:2px;}
+.tabs.tb-edit .tbtn[data-tab]{cursor:grab;}
+.tabs.tb-edit .tbtn.dragover{box-shadow:inset 3px 0 0 var(--gold);}
+.tb-arr{display:inline-block;margin:0 3px;padding:0 5px;border-radius:5px;background:rgba(201,168,76,.3);color:var(--navy);font-weight:800;cursor:pointer;}
+.tbtn.active .tb-arr{background:rgba(255,255,255,.25);color:#fff;}
+.tbtn:hover:not(.active){background:var(--sf2);color:var(--tx);}
+.cbadge{background:var(--gold);color:var(--navy);border-radius:999px;font-size:10px;font-weight:800;padding:1px 7px;margin-left:4px;}
+/* PANELS */
+.panel{display:none;}
+.panel.active{display:block;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+/* FORM */
+.fcard{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:26px;box-shadow:0 2px 12px rgba(26,45,90,.05);}
+.fcard-ttl{font-family:var(--fh);font-size:14px;font-weight:800;color:var(--navy);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--sf2);display:flex;align-items:center;gap:9px;}
+.fcard-ttl::before{content:"";display:inline-block;width:4px;height:18px;background:var(--gold);border-radius:2px;}
+.fbanner{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:10px 15px;margin-bottom:16px;font-size:12px;color:var(--navy);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.s2{grid-column:span 2;}.fg.s3{grid-column:span 3;}
+label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);}
+input,textarea,select{background:var(--sf2);border:1.5px solid var(--bd);border-radius:8px;color:var(--tx);font-family:var(--fb);font-size:13px;padding:9px 12px;width:100%;outline:none;resize:none;transition:border-color .2s;}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);background:#fff;}
+textarea{height:68px;}
+.crow{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{padding:5px 12px;border-radius:999px;border:1.5px solid var(--bd);font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:var(--mu);font-family:var(--fh);transition:all .15s;}
+.cp-Low.on,.cep-Low.on{background:rgba(5,150,105,.08);border-color:var(--ok);color:var(--ok);}
+.cp-Medium.on,.cep-Medium.on{background:rgba(217,119,6,.08);border-color:var(--warn);color:var(--warn);}
+.cp-High.on,.cep-High.on{background:rgba(220,38,38,.08);border-color:var(--danger);color:var(--danger);}
+.cp-Critical.on,.cep-Critical.on{background:rgba(220,38,38,.15);border-color:#b91c1c;color:#b91c1c;}
+.cs-Open.on,.ces-Open.on{background:rgba(43,79,168,.08);border-color:var(--ac);color:var(--ac);}
+.cs-InProgress.on,.ces-InProgress.on{background:rgba(217,119,6,.08);border-color:var(--warn);color:var(--warn);}
+.cs-Resolved.on,.ces-Resolved.on{background:rgba(5,150,105,.08);border-color:var(--ok);color:var(--ok);}
+.cs-Closed.on,.ces-Closed.on{background:rgba(107,122,153,.08);border-color:var(--mu);color:var(--mu);}
+.cs-Escalated.on,.ces-Escalated.on{background:rgba(220,38,38,.08);border-color:var(--danger);color:var(--danger);}
+.factions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;}
+.btn-n{font-family:var(--fh);font-size:13px;font-weight:800;padding:10px 22px;background:var(--navy);color:#fff;border:none;border-radius:8px;cursor:pointer;}
+.btn-n:hover{background:var(--navy2);}
+.btn-g{font-family:var(--fh);font-size:13px;font-weight:800;padding:10px 18px;background:#1d6f42;color:#fff;border:none;border-radius:8px;cursor:pointer;}
+.btn-a{font-family:var(--fh);font-size:13px;font-weight:800;padding:10px 20px;background:#d97706;color:#fff;border:none;border-radius:8px;cursor:pointer;}
+.btn-m{font-family:var(--fh);font-size:13px;font-weight:600;padding:10px 15px;background:transparent;color:var(--mu);border:1.5px solid var(--bd);border-radius:8px;cursor:pointer;}
+/* FILTER */
+.filter-bar{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
+.fbl{font-size:11px;color:var(--mu);font-weight:600;margin-right:2px;}
+.fbtn{font-family:var(--fb);font-size:11px;font-weight:600;padding:5px 13px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;color:var(--mu);cursor:pointer;transition:all .15s;user-select:none;}
+.fbtn:hover{border-color:var(--navy);color:var(--navy);}
+.fa{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important;}
+.fo{background:rgba(43,79,168,.1)!important;color:#1e3a8a!important;border-color:#2b4fa8!important;}
+.fp{background:rgba(217,119,6,.1)!important;color:#92400e!important;border-color:#d97706!important;}
+.fr{background:rgba(5,150,105,.1)!important;color:#064e3b!important;border-color:#059669!important;}
+.fc{background:rgba(107,122,153,.1)!important;color:#374151!important;border-color:#6b7a99!important;}
+.fe{background:rgba(220,38,38,.1)!important;color:#991b1b!important;border-color:#dc2626!important;}
+.fhint{font-size:11px;color:var(--mu);font-style:italic;margin-left:3px;}
+/* TOOLBAR */
+.tbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.tbar-l{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--navy);}
+.tbar-r{display:flex;gap:7px;}
+.btn-o{font-family:var(--fh);font-size:11px;font-weight:700;padding:7px 13px;border-radius:8px;border:1.5px solid var(--bd);background:#fff;color:var(--mu);cursor:pointer;}
+.btn-o:hover{color:var(--navy);border-color:var(--navy);}
+.btn-og{font-family:var(--fh);font-size:11px;font-weight:700;padding:7px 13px;border-radius:8px;background:#1d6f42;color:#fff;border:none;cursor:pointer;}
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--bd);box-shadow:0 2px 10px rgba(26,45,90,.05);}
+.itbl{width:100%;border-collapse:collapse;font-size:12px;}
+.itbl thead tr{background:var(--navy);}
+.itbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.75);padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:2px solid var(--gold);}
+.tr{border-bottom:1px solid #f0f3f9;}
+.tr:hover{background:#f5f7ff;}
+.tn{padding:11px 8px 11px 14px;font-family:var(--fm);font-size:10px;color:#b0bbd4;font-weight:600;text-align:center;}
+.td{padding:11px 10px;font-family:var(--fm);font-size:11px;color:var(--ac);white-space:nowrap;}
+.tt{padding:11px 10px;font-weight:700;color:#1a2030;font-size:13px;min-width:140px;}
+.tu{padding:11px 10px;font-size:12px;color:#92400e;font-weight:600;}
+.tde{padding:11px 10px;font-size:12px;color:#374151;max-width:180px;line-height:1.5;}
+.tc{padding:11px 10px;font-size:12px;color:#374151;white-space:nowrap;}
+.ta{padding:9px 12px 9px 6px;}
+.ta-col{display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+.b-Open{background:rgba(43,79,168,.1);color:#1e3a8a;}
+.b-In-Progress{background:rgba(217,119,6,.1);color:#92400e;}
+.b-Resolved{background:rgba(5,150,105,.1);color:#064e3b;}
+.b-Closed{background:rgba(107,122,153,.1);color:#374151;}
+.b-Escalated{background:rgba(220,38,38,.1);color:#991b1b;}
+.pd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+.pd-Low{background:var(--ok);}.pd-Medium{background:var(--warn);}.pd-High{background:var(--danger);}.pd-Critical{background:#991b1b;}
+.abt{font-family:var(--fb);font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--mu);transition:all .15s;}
+.abt:hover{background:var(--ac);color:#fff;border-color:var(--ac);}
+.abt.del:hover{background:var(--danger);border-color:var(--danger);}
+/* DATE ACCORDION */
+.date-acc{display:flex;flex-direction:column;gap:10px;}
+.dg{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden;}
+.dg-hdr{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;cursor:pointer;border-left:4px solid #c8d3e8;user-select:none;}
+.dg-hdr:hover{background:#f7f8fc;}
+.dg-hdr.open{background:var(--navy);border-left-color:var(--gold);}
+.dg-hdr.today{border-left-color:var(--danger);}
+.dg-hdr.today.open{background:var(--navy);border-left-color:var(--gold);}
+.dg-l{display:flex;align-items:center;gap:12px;}
+.dg-dlbl{font-family:var(--fb);font-size:15px;font-weight:700;color:var(--navy);}
+.dg-hdr.open .dg-dlbl{color:#fff;}
+.dg-dsub{font-size:11px;color:var(--mu);margin-top:2px;}
+.dg-hdr.open .dg-dsub{color:rgba(255,255,255,.5);}
+.dg-r{display:flex;align-items:center;gap:10px;}
+.spp{display:flex;gap:5px;flex-wrap:wrap;}
+.sp-pill{font-size:10px;font-weight:600;padding:2px 9px;border-radius:999px;}
+.sp-open{background:rgba(43,79,168,.1);color:#1e3a8a;}
+.sp-prog{background:rgba(217,119,6,.1);color:#92400e;}
+.sp-res{background:rgba(5,150,105,.1);color:#064e3b;}
+.sp-closed{background:rgba(107,122,153,.1);color:#374151;}
+.sp-esc{background:rgba(220,38,38,.1);color:#991b1b;}
+.dg-hdr.open .sp-pill{background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);}
+.dg-cnt{background:var(--navy);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:3px 12px;}
+.dg-hdr.open .dg-cnt{background:var(--gold);color:var(--navy);}
+.dg-chv{color:var(--mu);font-size:11px;transition:transform .25s;}
+.dg-hdr.open .dg-chv{transform:rotate(180deg);color:rgba(255,255,255,.6);}
+.dg-body{display:none;}
+.dg-body.open{display:block;}
+/* SEARCH */
+.srch{width:100%;font-family:var(--fm);font-size:12px;padding:9px 14px;border-radius:8px;border:1.5px solid var(--bd);outline:none;background:#fff;margin-bottom:14px;}
+.srch:focus{border-color:var(--ac);}
+mark{background:#fff176;color:#1a2030;border-radius:3px;padding:0 2px;font-weight:700;}
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(26,45,90,.5);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.mov.open{display:flex;}
+.mbox{background:#fff;border-radius:16px;padding:28px;width:90%;max-width:820px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(26,45,90,.25);animation:fi .2s ease;}
+.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--sf2);}
+.mttl{font-family:var(--fh);font-size:15px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:9px;}
+.mttl::before{content:"";display:inline-block;width:4px;height:18px;background:var(--gold);border-radius:2px;}
+.mx{background:transparent;border:1.5px solid var(--bd);border-radius:6px;color:var(--mu);font-size:15px;width:30px;height:30px;cursor:pointer;}
+.mx:hover{color:var(--danger);border-color:var(--danger);}
+/* VIEW MODAL */
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;}
+.vm-row{padding:11px 15px;border-bottom:1px solid var(--sf2);display:flex;flex-direction:column;gap:3px;}
+.vm-row.full{grid-column:span 2;}
+.vm-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);}
+.vm-val{font-size:13px;color:var(--tx);font-weight:500;line-height:1.5;}
+/* TOAST */
+
+/* ── MY TASKS ── */
+.mt-center{display:flex;justify-content:center;padding:20px 16px;}
+.mt-box{width:100%;max-width:560px;}
+.mt-card{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 24px rgba(26,45,90,.08);overflow:hidden;}
+.mt-card-hdr{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.mt-card-title{font-family:var(--fh);font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;}
+.mt-card-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+.mt-card-stats{display:flex;gap:12px;}
+.mt-cs{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:4px;}
+.mt-cs span{font-family:var(--fh);font-size:16px;font-weight:800;color:#fff;}
+/* ADD ROW */
+.mt-add-row{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;background:#fafbff;}
+.mt-add-inp{flex:1;font-family:var(--fb);font-size:13px;padding:9px 13px;border:1.5px solid var(--border);border-radius:8px;background:#fff;color:var(--text);outline:none;transition:border-color .2s;}
+.mt-add-inp:focus{border-color:var(--accent);}
+.mt-add-date{font-family:var(--fm);font-size:12px;padding:9px 10px;border:1.5px solid var(--border);border-radius:8px;background:#fff;color:var(--text);outline:none;width:130px;flex-shrink:0;}
+.mt-add-date:focus{border-color:var(--accent);}
+.mt-add-go{font-family:var(--fh);font-size:13px;font-weight:800;padding:9px 18px;background:var(--navy);color:#fff;border:none;border-radius:8px;cursor:pointer;flex-shrink:0;transition:all .2s;}
+.mt-add-go:hover{background:var(--navy2);}
+/* FILTERS */
+.mt-frow{padding:10px 18px;display:flex;gap:6px;border-bottom:1px solid var(--border);background:#fff;}
+.mt-fb{font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s;}
+.mt-fb:hover{border-color:var(--navy);color:var(--navy);}
+.mt-fb.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+/* TASK LIST */
+.mt-list{max-height:420px;overflow-y:auto;}
+.mt-item{display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid #f0f3f9;transition:background .12s;}
+.mt-item:last-child{border-bottom:none;}
+.mt-item:hover{background:#f7f9ff;}
+.mt-item.is-done{background:#fafafa;}
+.mt-chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.mt-chk.on{background:var(--success);border-color:var(--success);}
+.mt-chk.on::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.mt-chk:not(.on):hover{border-color:var(--success);}
+.mt-txt{flex:1;font-size:13px;font-weight:500;color:var(--text);min-width:0;}
+.mt-item.is-done .mt-txt{text-decoration:line-through;color:var(--muted);}
+.mt-dt{font-family:var(--fm);font-size:10px;color:var(--muted);white-space:nowrap;margin-left:4px;}
+.mt-actions{display:none;gap:4px;align-items:center;}
+.mt-item:hover .mt-actions{display:flex;}
+.mt-btn{font-size:11px;padding:3px 8px;border-radius:5px;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.mt-btn.edit-btn:hover{color:var(--accent);border-color:var(--accent);}
+.mt-btn.del-btn:hover{color:var(--danger);border-color:var(--danger);}
+/* EDIT INLINE */
+.mt-edit-row{display:none;padding:10px 18px;background:#f0f4ff;border-bottom:1px solid var(--border);gap:8px;align-items:center;}
+.mt-edit-row.open{display:flex;}
+.mt-edit-inp{flex:1;font-family:var(--fb);font-size:13px;padding:7px 11px;border:1.5px solid var(--accent);border-radius:7px;background:#fff;outline:none;}
+.mt-edit-date{font-family:var(--fm);font-size:12px;padding:7px 9px;border:1.5px solid var(--accent);border-radius:7px;background:#fff;outline:none;width:120px;flex-shrink:0;}
+.mt-save-btn{font-family:var(--fh);font-size:12px;font-weight:700;padding:7px 14px;background:var(--accent);color:#fff;border:none;border-radius:7px;cursor:pointer;}
+.mt-cancel-btn{font-family:var(--fh);font-size:12px;font-weight:600;padding:7px 12px;background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:7px;cursor:pointer;}
+.mt-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;}
+.toast{display:none;position:fixed;bottom:26px;right:26px;background:var(--navy);color:#fff;border-left:4px solid var(--gold);border-radius:10px;padding:13px 18px;font-size:13px;font-family:var(--fh);font-weight:600;box-shadow:0 8px 30px rgba(26,45,90,.25);z-index:999;}
+.toast.show{display:block;animation:fi .3s ease;}
+/* REPORT */
+.rp-wrap{padding:20px 0;}
+.rp-sel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(26,45,90,.05);margin-bottom:24px;}
+.rp-conn{font-size:11px;color:var(--mu);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.rp-cdot{width:8px;height:8px;border-radius:50%;background:#f87171;flex-shrink:0;}
+.rp-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+.rp-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);min-width:60px;}
+.rpbtn{font-family:var(--fh);font-size:12px;font-weight:700;padding:7px 16px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;color:var(--mu);cursor:pointer;transition:all .15s;}
+.rpbtn:hover{border-color:var(--navy);color:var(--navy);}
+.rpbtn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.rp-cust{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+.rp-cust.show{display:flex;}
+.rp-di{font-family:var(--fm);font-size:12px;padding:7px 11px;border:1.5px solid var(--bd);border-radius:8px;background:#fff;outline:none;}
+.rp-di:focus{border-color:var(--ac);}
+.rp-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rp-gen{font-family:var(--fh);font-size:13px;font-weight:700;padding:10px 24px;background:var(--navy);color:#fff;border:none;border-radius:8px;cursor:pointer;}
+.rp-gen:hover{background:var(--navy2);}
+.rp-print{font-family:var(--fh);font-size:13px;font-weight:700;padding:10px 22px;background:linear-gradient(135deg,#1d6f42,#2e9e5e);color:#fff;border:none;border-radius:8px;cursor:pointer;display:none;}
+.rp-msg{font-size:12px;color:var(--mu);font-style:italic;}
+/* REPORT PAGE */
+.rp-preview{display:none;margin-top:8px;}
+.rp-preview.show{display:block;}
+.rp-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.rp-toolbar-l{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--navy);}
+.rpage{background:#fff;max-width:920px;margin:0 auto;padding:46px 50px;box-shadow:0 4px 32px rgba(26,45,90,.12);border-radius:4px;}
+.rhdr{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:16px;border-bottom:3px solid var(--navy);margin-bottom:24px;}
+.rhdr-l{display:flex;align-items:center;gap:0;}
+.rhdiv{width:2px;height:42px;background:var(--bd);margin:0 14px;}
+.rdept-loc{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;}
+.rdept-name{font-size:13px;font-weight:700;color:var(--navy);margin-top:2px;}
+.rhdr-r{text-align:right;}
+.rttl{font-family:"Playfair Display",serif;font-size:18px;font-weight:700;color:var(--navy);}
+.rper{font-size:12px;color:var(--mu);margin-top:4px;}
+.rsec{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--bd);display:flex;align-items:center;gap:7px;}
+.rkpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px;}
+.rk{border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:center;position:relative;overflow:hidden;}
+.rk::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;}
+.rkt::before{background:var(--navy);}
+.rko::before{background:var(--ac);}
+.rkp::before{background:var(--warn);}
+.rkr::before{background:var(--ok);}
+.rke::before{background:var(--danger);}
+.rk-n{font-family:"Playfair Display",serif;font-size:28px;font-weight:700;line-height:1;margin-bottom:3px;}
+.rkt .rk-n{color:var(--navy);}.rko .rk-n{color:var(--ac);}.rkp .rk-n{color:var(--warn);}.rkr .rk-n{color:var(--ok);}.rke .rk-n{color:var(--danger);}
+.rk-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px;}
+.rsbox{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;}
+.rsbox h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--bd);}
+.rsi{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:11px;border-bottom:1px solid #f5f7fa;}
+.rsi:last-child{border-bottom:none;}
+.rbar{width:100%;height:4px;background:#f0f3f9;border-radius:2px;margin-top:3px;}
+.rfill{height:100%;border-radius:2px;}
+.rai{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #f5f7fa;font-size:11px;}
+.rai:last-child{border-bottom:none;}
+.radot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:2px;}
+.rtbl{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:20px;}
+.rtbl thead tr{background:var(--navy);}
+.rtbl th{color:rgba(255,255,255,.8);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:8px 9px;text-align:left;white-space:nowrap;border-bottom:2px solid var(--gold);}
+.rtbl tbody tr{border-bottom:1px solid #f0f3f9;}
+.rtbl tbody tr:nth-child(even){background:#f9fafb;}
+.rtbl td{padding:7px 9px;vertical-align:top;}
+.rtask{font-weight:700;color:var(--navy);max-width:140px;}
+.rdesc{color:var(--mu);max-width:150px;line-height:1.4;}
+.rbadge{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;}
+.rb-Open{background:rgba(43,79,168,.1);color:#1e3a8a;}
+.rb-In-Progress{background:rgba(217,119,6,.1);color:#92400e;}
+.rb-Resolved{background:rgba(5,150,105,.1);color:#064e3b;}
+.rb-Closed{background:rgba(107,122,153,.1);color:#374151;}
+.rb-Escalated{background:rgba(220,38,38,.1);color:#991b1b;}
+.rpd{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle;}
+.rpd-Low{background:var(--ok);}.rpd-Medium{background:var(--warn);}.rpd-High{background:var(--danger);}.rpd-Critical{background:#991b1b;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.rsum-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #f5f7fa;font-size:11px;}
+.rsum-item:last-child{border-bottom:none;}
+.rsdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:2px;}
+.rs-tx{font-weight:600;color:var(--tx);line-height:1.3;}
+.rs-mt{font-size:10px;color:var(--mu);margin-top:1px;}
+.rempty{font-size:11px;color:var(--mu);font-style:italic;padding:6px 0;}
+.rfooter{border-top:1.5px solid var(--bd);padding-top:12px;display:flex;justify-content:space-between;align-items:center;margin-top:24px;}
+.rfooter-logo{font-family:"Playfair Display",serif;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:3px;}
+.rfooter-r{font-family:var(--fm);font-size:10px;color:var(--mu);}
+@media(max-width:768px){.bwrap{padding:14px 12px;}.fgrid{grid-template-columns:1fr;}.fg.s2,.fg.s3{grid-column:span 1;}.stats{display:none;}.hdr{padding:0 12px;}.vm-grid{grid-template-columns:1fr;}.vm-row.full{grid-column:span 1;}}
+@media print{body{background:#fff;}.hdr,.tabs,.rp-sel,.rp-toolbar,.rp-conn,
+/* ── MY TASKS ── */
+.mt-add-row{display:flex;gap:10px;margin-bottom:20px;align-items:flex-end;flex-wrap:wrap;}
+.mt-input{font-family:var(--fb);font-size:13px;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fff;color:var(--text);outline:none;transition:border-color .2s;}
+.mt-input:focus{border-color:var(--accent);}
+.mt-task-inp{flex:2;min-width:200px;}
+.mt-notes-inp{flex:2;min-width:180px;}
+.mt-date-inp{width:150px;}
+.mt-add-btn{font-family:var(--fh);font-size:13px;font-weight:800;padding:10px 22px;background:var(--navy);color:#fff;border:none;border-radius:8px;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.mt-add-btn:hover{background:var(--navy2);transform:translateY(-1px);}
+/* DATE GROUP */
+.mt-date-group{margin-bottom:20px;}
+.mt-date-hdr{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--navy);padding:8px 14px;background:var(--surface2);border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none;display:flex;align-items:center;gap:8px;}
+.mt-date-hdr .mt-date-lbl{flex:1;}
+.mt-date-hdr .mt-date-count{font-size:11px;font-weight:600;color:var(--muted);}
+.mt-date-today{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;}
+.mt-date-today .mt-date-count{color:rgba(255,255,255,.6);}
+/* TASK ITEM */
+.mt-list{border:1px solid var(--border);border-radius:0 0 10px 10px;overflow:hidden;}
+.mt-item{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f3f9;background:#fff;transition:background .15s;}
+.mt-item:last-child{border-bottom:none;}
+.mt-item:hover{background:#f7f9ff;}
+.mt-item.done-item{background:#f9fafb;}
+.mt-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px;}
+.mt-check.done{background:var(--success);border-color:var(--success);}
+.mt-check.done::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.mt-check:not(.done):hover{border-color:var(--success);background:rgba(5,150,105,.1);}
+.mt-body{flex:1;min-width:0;}
+.mt-task-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;}
+.mt-item.done-item .mt-task-text{text-decoration:line-through;color:var(--muted);}
+.mt-notes-text{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.mt-item-date{font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:4px;}
+.mt-del{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 6px;border-radius:4px;transition:all .15s;opacity:0;}
+.mt-item:hover .mt-del{opacity:1;}
+.mt-del:hover{color:var(--danger);background:rgba(220,38,38,.08);}
+/* STATS BAR */
+.mt-stats{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.mt-stat{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.mt-stat strong{font-weight:700;color:var(--navy);}
+.mt-stat.done-stat strong{color:var(--success);}
+.mt-stat.pend-stat strong{color:var(--warn);}
+.mt-filter-row{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;}
+.mt-fbtn{font-family:var(--fb);font-size:11px;font-weight:600;padding:5px 13px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s;}
+.mt-fbtn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.mt-empty{text-align:center;padding:50px 20px;color:var(--muted);font-size:13px;}
+
+.toast{display:none!important;}.rp-preview{display:block!important;}.rpage{box-shadow:none;padding:0;max-width:100%;}.panel{display:none!important;}.panel.active{display:none!important;}#panel-report{display:block!important;}.rp-wrap{padding:0;}@page{margin:12mm 15mm;size:A4;}}
+
+/* ===== IT MANAGER MEETING + ASSET TRACKER ===== */
+.mm-wrap{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start;}
+.mm-bar{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.mm-seg{display:flex;background:#fff;border:1px solid var(--bd);border-radius:9px;padding:3px;}
+.mm-seg button{font-family:var(--fh);font-size:12px;font-weight:700;border:none;background:transparent;color:var(--mu);padding:7px 15px;border-radius:7px;cursor:pointer;}
+.mm-seg button.on{background:var(--navy);color:#fff;}
+.mm-btn{font-family:var(--fh);font-size:12px;font-weight:700;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff;}
+.mm-btn:hover{background:var(--navy2);}
+.mm-btn.gold{background:var(--gold);color:var(--navy);}
+.mm-btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--bd);}
+.mm-btn.ok{background:var(--ok);}
+.mm-list{display:flex;flex-direction:column;gap:8px;max-height:72vh;overflow:auto;}
+.mm-mcard{background:#fff;border:1.5px solid var(--bd);border-radius:11px;padding:12px 14px;cursor:pointer;transition:all .15s;}
+.mm-mcard:hover{border-color:var(--ac);}
+.mm-mcard.sel{border-color:var(--navy);box-shadow:0 0 0 2px rgba(26,45,90,.12);}
+.mm-mdate{font-family:var(--fm);font-size:11px;color:var(--mu);}
+.mm-mttl{font-family:var(--fh);font-size:13px;font-weight:800;color:var(--navy);margin:2px 0 6px;}
+.mm-prog{height:5px;background:var(--sf2);border-radius:999px;overflow:hidden;margin-top:6px;}
+.mm-prog>i{display:block;height:100%;background:var(--ok);}
+.mm-mmeta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mu);}
+.mm-badge{font-size:10px;font-weight:700;border-radius:999px;padding:2px 9px;font-family:var(--fh);}
+.mm-badge.open{background:rgba(217,119,6,.12);color:var(--warn);}
+.mm-badge.done{background:rgba(5,150,105,.12);color:var(--ok);}
+.mm-panel{background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 2px 12px rgba(26,45,90,.05);overflow:hidden;}
+.mm-phdr{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.mm-phdr h3{font-family:var(--fh);font-size:16px;font-weight:800;}
+.mm-phdr small{font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.7);display:block;margin-top:3px;}
+.mm-pbody{padding:18px 20px;}
+.mm-add{display:flex;gap:8px;margin-bottom:14px;align-items:center;}
+.mm-add input{flex:1;}
+.mm-today{font-family:var(--fm);font-size:11px;color:var(--mu);white-space:nowrap;background:var(--sf2);padding:9px 11px;border-radius:8px;}
+.mm-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.mm-tbl th{font-family:var(--fh);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);text-align:left;padding:8px 10px;border-bottom:2px solid var(--sf2);}
+.mm-tbl td{padding:10px;border-bottom:1px solid var(--sf2);vertical-align:top;}
+.mm-tbl .num{font-family:var(--fm);font-size:11px;color:var(--mu);width:28px;}
+.mm-tbl .dt{font-family:var(--fm);font-size:11px;white-space:nowrap;color:var(--navy);}
+.mm-tbl .dt small{display:block;color:var(--mu);}
+.mm-cmt{white-space:pre-wrap;}
+.mm-cmt-add{color:var(--mu);font-size:12px;border:1.5px dashed var(--bd);border-radius:7px;padding:4px 9px;cursor:pointer;background:none;font-family:var(--fb);}
+.mm-cmt-add:hover{border-color:var(--ac);color:var(--ac);}
+.mm-st{font-family:var(--fh);font-size:11px;font-weight:700;border-radius:999px;padding:5px 8px;width:auto;border:1.5px solid var(--bd);cursor:pointer;}
+.mm-st.Pending{background:rgba(107,122,153,.1);color:var(--mu);}
+.mm-st.Discussed{background:rgba(43,79,168,.1);color:var(--ac);border-color:var(--ac);}
+.mm-st.InProgress{background:rgba(217,119,6,.1);color:var(--warn);border-color:var(--warn);}
+.mm-st.Done,.mm-st.Returned{background:rgba(5,150,105,.1);color:var(--ok);border-color:var(--ok);}
+.mm-st.OnHold{background:rgba(220,38,38,.08);color:var(--danger);border-color:var(--danger);}
+.mm-st.Assigned{background:rgba(43,79,168,.1);color:var(--ac);border-color:var(--ac);}
+.mm-upd{font-family:var(--fm);font-size:10px;color:var(--mu);margin-top:3px;}
+.mm-act{display:flex;gap:4px;}
+.mm-ib{border:1px solid var(--bd);background:#fff;border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:13px;}
+.mm-ib:hover{background:var(--sf2);}
+.mm-carry{font-size:10px;color:var(--warn);font-family:var(--fm);display:block;margin-top:3px;}
+.mm-sum{margin-top:18px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.35);border-radius:11px;padding:14px;}
+.mm-sum h4{font-family:var(--fh);font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.mm-sum textarea{height:110px;background:#fff;}
+.mm-empty{text-align:center;color:var(--mu);padding:34px 10px;font-size:13px;}
+.mm-pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center;}
+.mm-pill{font-family:var(--fh);font-size:11px;font-weight:700;border:1.5px solid var(--bd);background:#fff;color:var(--mu);border-radius:999px;padding:5px 12px;cursor:pointer;}
+.mm-pill.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.mm-search{max-width:240px;margin-left:auto;}
+.mm-rv{background:#fff;border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+.mm-rv-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--sf2);gap:10px;flex-wrap:wrap;}
+.mm-rv-h b{font-family:var(--fh);color:var(--navy);font-size:14px;}
+.mm-rv-b{padding:12px 16px;font-size:13px;}
+.mm-rv-sum{background:rgba(201,168,76,.08);border-left:3px solid var(--gold);padding:9px 12px;margin-bottom:10px;border-radius:0 8px 8px 0;white-space:pre-wrap;}
+.mm-rv-pt{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd);align-items:flex-start;}
+.mm-rv-pt:last-child{border:none;}
+.mm-ov{display:none;position:fixed;inset:0;background:rgba(15,25,50,.55);z-index:900;align-items:center;justify-content:center;padding:16px;}
+.mm-ov.show{display:flex;}
+.mm-modal{background:#fff;border-radius:14px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.mm-modal h3{font-family:var(--fh);font-size:15px;font-weight:800;color:var(--navy);margin-bottom:16px;}
+.mm-mg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mm-mg .full{grid-column:span 2;}
+.mm-mg .f{display:flex;flex-direction:column;gap:5px;}
+.mm-mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;}
+.mm-chk{display:flex;align-items:center;gap:8px;font-size:13px;text-transform:none;letter-spacing:0;color:var(--tx);font-weight:500;}
+.mm-chk input{width:auto;}
+.mm-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.mm-kpi{background:#fff;border:1px solid var(--bd);border-radius:11px;padding:10px 18px;min-width:110px;}
+.mm-kpi b{font-family:var(--fh);font-size:22px;color:var(--navy);display:block;}
+.mm-kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);}
+.mm-scroll{overflow-x:auto;}
+.ast-prow{display:grid;grid-template-columns:1.1fr 1.3fr 1.2fr 1fr .8fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
+.ast-prow input,.ast-prow select{padding:7px 8px;font-size:12px;}
+.ast-prow-h span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);font-weight:600;}
+@media(max-width:700px){.ast-prow{grid-template-columns:1fr 1fr;}.ast-prow-h{display:none;}}
+.ds-in{padding:6px 8px;font-size:12px;min-width:105px;border-radius:7px;}
+.ds-tbl td{padding:6px 8px;}
+.ds-sum td,.ds-sum th{text-align:center;}
+.ds-sum td:first-child,.ds-sum th:first-child{text-align:left;}
+.ds-bad{color:var(--danger);font-weight:700;}
+.ds-okc{color:var(--ok);font-weight:700;}
+.ds-st-Occupied{background:rgba(43,79,168,.1);color:var(--ac);border-color:var(--ac);}
+.ds-st-Available{background:rgba(5,150,105,.1);color:var(--ok);border-color:var(--ok);}
+.ds-st-Unavailable{background:rgba(220,38,38,.08);color:var(--danger);border-color:var(--danger);}
+.mm-st.Damaged{background:rgba(220,38,38,.1);color:var(--danger);border-color:var(--danger);}
+.mm-st.Underrepair{background:rgba(217,119,6,.1);color:var(--warn);border-color:var(--warn);}
+.mm-st.Repaired{background:rgba(5,150,105,.1);color:var(--ok);border-color:var(--ok);}
+.mm-st.Scrapped{background:rgba(107,122,153,.15);color:var(--mu);}
+.ast-types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.ast-t{background:#fff;border:1.5px solid var(--bd);border-radius:10px;padding:8px 14px;cursor:pointer;min-width:96px;text-align:left;font-family:var(--fb);}
+.ast-t.zero{opacity:.55;}
+.ast-t:hover{border-color:var(--ac);}
+.ast-t.on{border-color:var(--navy);background:var(--navy);color:#fff;}
+.ast-t b{font-family:var(--fh);font-size:18px;display:block;color:var(--navy);}
+.ast-t.on b{color:var(--gold);}
+.ast-t span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);display:block;}
+.ast-t.on span{color:rgba(255,255,255,.8);}
+.ast-t small{font-size:10px;color:var(--ok);font-family:var(--fm);}
+.ast-t.on small{color:#a7f3d0;}
+#panel-itmeet,#panel-assets,#panel-desks,#panel-infra,#panel-users,#panel-notes{padding:0 36px 30px;max-width:1440px;margin:0 auto;}
+@media(max-width:900px){#panel-itmeet,#panel-assets,#panel-desks,#panel-infra,#panel-users,#panel-notes{padding:0 14px 30px;}.tabs{max-width:100%;overflow-x:auto;}.tbtn{white-space:nowrap;}.bwrap{padding:16px 14px;}.mm-bar,.mm-pills{flex-wrap:wrap;}.mm-wrap{grid-template-columns:1fr;}.mm-list{max-height:none;}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="logo-box">
+      <svg width="128" height="32" viewBox="0 0 320 56" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="42" font-family="Arial" font-size="36" font-weight="700" letter-spacing="8" fill="#1A2D5A">DIXSTONE</text>
+        <g transform="translate(258,4)" fill="#1A2D5A">
+          <path d="M20,0C20,0,12,8,12,16C12,20,16,22,20,22C24,22,28,20,28,16C28,8,20,0,20,0Z" opacity=".9"/>
+          <path d="M6,14C6,14,0,20,0,28C0,32,4,34,8,34C12,34,16,32,16,28C16,20,6,14,6,14Z" opacity=".7"/>
+          <path d="M34,14C34,14,28,20,28,28C28,32,32,34,36,34C40,34,44,32,44,28C44,20,34,14,34,14Z" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hd"></div>
+    <div class="ht"><span class="s">Dubai</span><span class="m">Dixstone IT</span></div>
+  </div>
+  <div class="hdr-r">
+    <div class="conn"><span class="cdot" id="cdot"></span><span id="ctxt">Connecting...</span></div>
+    <div class="stats"><button class="sp" style="cursor:pointer;font-family:inherit" onclick="bkRun(false)">⬇ Backup now</button><button class="sp" style="cursor:pointer;font-family:inherit" onclick="$('bk-file').click()">⬆ Restore</button><input type="file" id="bk-file" accept=".xlsx,.json" style="display:none" onchange="bkPick(this)"><label class="sp" style="cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;font-size:11px;color:rgba(255,255,255,.85)"><input type="checkbox" id="bk-auto" style="width:auto;margin:0" onchange="bkToggle()"> Auto daily</label><span class="sp" id="bk-last">Last: —</span></div>
+  </div>
+</div>
+
+<div class="bwrap">
+  <div class="ov" id="ov"><div class="ov-h"><b>Dixstone IT — Overview</b><button class="ov-t" id="ov-t" onclick="ovToggle()">Hide ▴</button></div><div class="ov-b" id="ov-b"></div></div>
+  <div class="tabs">
+    <button class="tbtn" data-tab="tasks" onclick="goTab(window.tfLast||'entry')">📋 Task Follow-Up</button>
+    <button class="tbtn" data-tab="mytasks" onclick="goTab('mytasks')">📝 My Tasks</button>
+    <button class="tbtn" data-tab="itmeet" onclick="goTab('itmeet')">🤝 IT Manager Meeting</button>
+    <button class="tbtn" data-tab="assets" onclick="goTab('assets')">💻 Asset Tracker</button>
+    <button class="tbtn" data-tab="desks" onclick="goTab('desks')">🪑 Desk Setup</button>
+    <button class="tbtn" data-tab="infra" onclick="goTab('infra')">🗄 Server &amp; Store</button>
+    <button class="tbtn" data-tab="users" onclick="goTab('users')">👥 Users</button>
+    <button class="tbtn" data-tab="notes" onclick="goTab('notes')">🛠 Change Notes</button>
+    <button class="tbtn tb-ord" id="tb-ord" title="Rearrange tabs" onclick="tbToggle()">⇄</button>
+  </div>
+  <div class="tf-sub" id="tf-sub">
+    <span class="tf-lbl">Task Follow-Up</span>
+    <button class="tbtn" data-sub="entry" onclick="goTab('entry')">✏️ New Entry</button>
+    <button class="tbtn" data-sub="date" onclick="goTab('date')">📅 By Date<span class="cbadge" id="tc1">0</span></button>
+    <button class="tbtn" data-sub="all" onclick="goTab('all')">📋 All Tasks<span class="cbadge" id="tc2">0</span></button>
+    <button class="tbtn" data-sub="report" onclick="goTab('report')">📄 Report</button>
+    <div class="tf-stats">
+      <div class="sp"><span style="width:6px;height:6px;border-radius:50%;background:#60a5fa;display:inline-block"></span><span id="s-open">0</span> Open</div>
+      <div class="sp"><span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block"></span><span id="s-prog">0</span> In Progress</div>
+      <div class="sp"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block"></span><span id="s-res">0</span> Resolved</div>
+      <div class="sp"><span style="width:6px;height:6px;border-radius:50%;background:#f87171;display:inline-block"></span><span id="s-esc">0</span> Escalated</div>
+    </div>
+  </div>
+
+  <!-- NEW ENTRY -->
+  <div class="panel active" id="panel-entry">
+    <div class="fbanner">🔥 <strong>Firebase Connected</strong> — Tasks save instantly. GM dashboard updates live.</div>
+    <div class="fcard">
+      <div class="fcard-ttl">Log New Task / Issue</div>
+      <div class="fgrid">
+        <div class="fg"><label>📅 Date</label><input type="date" id="f-date"></div>
+        <div class="fg"><label>🗂 Task Title *</label><input type="text" id="f-task" placeholder="e.g. Monitor missing from desk"></div>
+        <div class="fg"><label>👤 Users Affected</label><input type="text" id="f-users" placeholder="e.g. Gilbert, IT Dept"></div>
+        <div class="fg s3"><label>📝 Description *</label><textarea id="f-desc" placeholder="Describe the issue..."></textarea></div>
+        <div class="fg s3"><label>✅ Resolution / Action Taken</label><textarea id="f-res" placeholder="What was done?"></textarea></div>
+        <div class="fg"><label>🔥 Priority</label><div class="crow">
+          <button class="chip cp-Low"      onclick="setChip(this,'p','Low')">🟢 Low</button>
+          <button class="chip cp-Medium"   onclick="setChip(this,'p','Medium')">🟡 Medium</button>
+          <button class="chip cp-High"     onclick="setChip(this,'p','High')">🔴 High</button>
+          <button class="chip cp-Critical" onclick="setChip(this,'p','Critical')">🚨 Critical</button>
+        </div></div>
+        <div class="fg"><label>📌 Status</label><div class="crow">
+          <button class="chip cs-Open"       onclick="setChip(this,'s','Open')">Open</button>
+          <button class="chip cs-InProgress" onclick="setChip(this,'s','In Progress')">In Progress</button>
+          <button class="chip cs-Resolved"   onclick="setChip(this,'s','Resolved')">Resolved</button>
+          <button class="chip cs-Closed"     onclick="setChip(this,'s','Closed')">Closed</button>
+          <button class="chip cs-Escalated"  onclick="setChip(this,'s','Escalated')">Escalated</button>
+        </div></div>
+        <div class="fg"><label>🏷 Category</label><select id="f-cat">
+          <option value="">— Select —</option>
+          <option>Software / App</option><option>Hardware</option><option>Network</option>
+          <option>Access / Permissions</option><option>Data Issue</option>
+          <option>Process / Workflow</option><option>Client Request</option>
+          <option>Internal Task</option><option>Other</option>
+        </select></div>
+        <div class="fg s2"><label>💬 Remarks</label><textarea id="f-rmk" style="height:54px" placeholder="Next steps..."></textarea></div>
+        <div class="fg"><label>📆 Follow-up Date</label><input type="date" id="f-followup"></div>
+        <div class="fg"><label>👷 Assigned To</label><input type="text" id="f-assigned" placeholder="e.g. IT Team"></div>
+      </div>
+      <div class="factions">
+        <button class="btn-n" onclick="addEntry()">🔥 Save to Firebase</button>
+        <button class="btn-g" onclick="exportExcel()">⬇️ Export Excel</button>
+        <button class="btn-m" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BY DATE -->
+  <div class="panel" id="panel-date">
+    <div class="tbar">
+      <div class="tbar-l">Tasks grouped by date</div>
+      <div class="tbar-r">
+        <button class="btn-o" onclick="expandAll()">⊞ Expand All</button>
+        <button class="btn-o" onclick="collapseAll()">⊟ Collapse All</button>
+        <button class="btn-og" onclick="exportExcel()">⬇️ Export</button>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <span class="fbl">Filter:</span>
+      <button class="fbtn fa" id="df-all"          onclick="toggleDF('all')">All</button>
+      <button class="fbtn"    id="df-Open"          onclick="toggleDF('Open')">🔵 Open</button>
+      <button class="fbtn"    id="df-InProgress"    onclick="toggleDF('In Progress')">🟡 In Progress</button>
+      <button class="fbtn"    id="df-Resolved"      onclick="toggleDF('Resolved')">🟢 Resolved</button>
+      <button class="fbtn"    id="df-Closed"        onclick="toggleDF('Closed')">⚫ Closed</button>
+      <button class="fbtn"    id="df-Escalated"     onclick="toggleDF('Escalated')">🔴 Escalated</button>
+      <span class="fhint" id="df-hint">Click multiple to combine</span>
+    </div>
+    <input type="text" class="srch" id="date-srch" placeholder="🔍 Search tasks, users, description..." oninput="renderDate()">
+    <div class="date-acc" id="date-acc"><div style="text-align:center;padding:50px;color:var(--mu)">🔥 Loading...</div></div>
+  </div>
+
+  <!-- ALL TASKS -->
+  <div class="panel" id="panel-all">
+    <div class="tbar">
+      <div class="tbar-l">All tasks — newest first</div>
+      <div class="tbar-r"><button class="btn-og" onclick="exportExcel()">⬇️ Export Excel</button></div>
+    </div>
+    <div class="filter-bar">
+      <span class="fbl">Filter:</span>
+      <button class="fbtn fa" id="af-all"          onclick="toggleAF('all')">All</button>
+      <button class="fbtn"    id="af-Open"          onclick="toggleAF('Open')">🔵 Open</button>
+      <button class="fbtn"    id="af-InProgress"    onclick="toggleAF('In Progress')">🟡 In Progress</button>
+      <button class="fbtn"    id="af-Resolved"      onclick="toggleAF('Resolved')">🟢 Resolved</button>
+      <button class="fbtn"    id="af-Closed"        onclick="toggleAF('Closed')">⚫ Closed</button>
+      <button class="fbtn"    id="af-Escalated"     onclick="toggleAF('Escalated')">🔴 Escalated</button>
+      <span class="fhint" id="af-hint">Click multiple to combine</span>
+    </div>
+    <input type="text" class="srch" id="all-srch" placeholder="🔍 Search anything — task, user, description, status..." oninput="renderAllTable()">
+    <div class="tbl-wrap">
+      <table class="itbl">
+        <thead><tr><th>#</th><th>Date</th><th>Task / Problem</th><th>Category</th><th>Priority</th><th>Users</th><th>Description</th><th>Resolution</th><th>Status</th><th>Assigned</th><th>Follow-up</th><th>Remarks</th><th>Actions</th></tr></thead>
+        <tbody id="all-tbody"><tr><td colspan="13" style="text-align:center;padding:40px;color:var(--mu)">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="panel" id="panel-report">
+    <div class="rp-wrap">
+      <div class="rp-sel">
+        <div class="rp-conn"><span class="rp-cdot" id="rp-dot"></span><span id="rp-txt">Connecting...</span></div>
+        <div class="rp-row">
+          <span class="rp-lbl">Period</span>
+          <button class="rpbtn active" onclick="setRP('today',this)">📅 Today</button>
+          <button class="rpbtn" onclick="setRP('week',this)">📅 This Week</button>
+          <button class="rpbtn" onclick="setRP('month',this)">📅 This Month</button>
+          <button class="rpbtn" onclick="setRP('custom',this)">✏️ Custom Range</button>
+        </div>
+        <div class="rp-cust" id="rp-cust">
+          <span class="rp-lbl">From</span>
+          <input type="date" class="rp-di" id="rp-from">
+          <span class="rp-lbl">To</span>
+          <input type="date" class="rp-di" id="rp-to">
+        </div>
+        <div class="rp-actions">
+          <button class="rp-gen" onclick="doReport()">⚡ Generate Report</button>
+          <button class="rp-print" id="rp-print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <span class="rp-msg" id="rp-msg"></span>
+        </div>
+      </div>
+
+      <div class="rp-preview" id="rp-preview">
+        <div class="rp-toolbar">
+          <div class="rp-toolbar-l">📄 Report Preview — <span id="rp-prev-lbl"></span></div>
+          <button class="rp-print" style="display:flex" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+        <div class="rpage">
+          <div class="rhdr">
+            <div class="rhdr-l">
+              <svg width="128" height="30" viewBox="0 0 320 56" xmlns="http://www.w3.org/2000/svg">
+                <text x="0" y="42" font-family="Arial" font-size="36" font-weight="700" letter-spacing="8" fill="#1A2D5A">DIXSTONE</text>
+                <g transform="translate(258,4)" fill="#1A2D5A">
+                  <path d="M20,0C20,0,12,8,12,16C12,20,16,22,20,22C24,22,28,20,28,16C28,8,20,0,20,0Z" opacity=".9"/>
+                  <path d="M6,14C6,14,0,20,0,28C0,32,4,34,8,34C12,34,16,32,16,28C16,20,6,14,6,14Z" opacity=".7"/>
+                  <path d="M34,14C34,14,28,20,28,28C28,32,32,34,36,34C40,34,44,32,44,28C44,20,34,14,34,14Z" opacity=".7"/>
+                </g>
+              </svg>
+              <div class="rhdiv"></div>
+              <div><div class="rdept-loc">Dubai</div><div class="rdept-name">IT Department</div></div>
+            </div>
+            <div class="rhdr-r">
+              <div class="rttl">IT Task Follow-Up Report</div>
+              <div class="rper" id="r-period-str">—</div>
+            </div>
+          </div>
+          <div class="rsec">📊 Summary</div>
+          <div class="rkpi">
+            <div class="rk rkt"><div class="rk-n" id="r-total">—</div><div class="rk-l">Total</div></div>
+            <div class="rk rko"><div class="rk-n" id="r-open">—</div><div class="rk-l">Open</div></div>
+            <div class="rk rkp"><div class="rk-n" id="r-prog">—</div><div class="rk-l">In Progress</div></div>
+            <div class="rk rkr"><div class="rk-n" id="r-res">—</div><div class="rk-l">Resolved</div></div>
+            <div class="rk rke"><div class="rk-n" id="r-esc">—</div><div class="rk-l">Escalated</div></div>
+          </div>
+          <div class="r3">
+            <div class="rsbox"><h4>📂 By Category</h4><div id="r-cats"></div></div>
+            <div class="rsbox"><h4>🔥 By Priority</h4><div id="r-pris"></div></div>
+            <div class="rsbox"><h4>⚠️ Needs Attention</h4><div id="r-att"></div></div>
+          </div>
+          <div class="rsec">📋 All Tasks in Period</div>
+          <table class="rtbl">
+            <thead><tr><th>#</th><th>Date</th><th>Task / Problem</th><th>Category</th><th>Priority</th><th>Users</th><th>Description</th><th>Resolution</th><th>Status</th><th>Assigned</th></tr></thead>
+            <tbody id="r-tbody"></tbody>
+          </table>
+          <div class="rsec">📝 Summary</div>
+          <div class="r2">
+            <div class="rsbox"><h4>🟢 Resolved in Period</h4><div id="r-sum-res"></div></div>
+            <div class="rsbox"><h4>🔴 Open / In Progress</h4><div id="r-sum-open"></div></div>
+            <div class="rsbox"><h4>📅 Upcoming Follow-ups</h4><div id="r-sum-fu"></div></div>
+            <div class="rsbox"><h4>🚨 Escalated</h4><div id="r-sum-esc"></div></div>
+          </div>
+          <div class="rfooter">
+            <div><div class="rfooter-logo">DIXSTONE</div><div style="font-size:10px;color:var(--mu);margin-top:2px">Dubai · IT Department · Confidential</div></div>
+            <div class="rfooter-r" id="r-footer-date">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- ── MY TASKS PANEL ── -->
+  <!-- ===== IT MANAGER MEETING ===== -->
+  <div class="panel" id="panel-itmeet">
+    <div class="mm-bar">
+      <div class="mm-seg"><button id="mm-v-meet" class="on" onclick="mmView('meet')">🤝 Meetings</button><button id="mm-v-rev" onclick="mmView('rev')">📊 Review</button></div>
+      <button class="mm-btn gold" onclick="mmOpenNew()">＋ New Meeting</button>
+      <span id="mm-err" style="color:var(--danger);font-size:12px"></span>
+    </div>
+    <div id="mm-meet-view" class="mm-wrap">
+      <div><div class="mm-list" id="mm-list"></div></div>
+      <div id="mm-detail"></div>
+    </div>
+    <div id="mm-rev-view" style="display:none"></div>
+  </div>
+
+  <!-- ===== ASSET TRACKER ===== -->
+  <div class="panel" id="panel-assets">
+    <div class="mm-kpis" id="ast-kpis"></div>
+    <div class="mm-bar">
+      <div class="mm-seg"><button id="ast-v-list" class="on" onclick="astView('list')">📋 Assigned</button><button id="ast-v-date" onclick="astView('date')">📅 By Date</button><button id="ast-v-stock" onclick="astView('stock')">📦 Stock Log</button><button id="ast-v-rep" onclick="astView('rep')">🔧 Damaged / Repair</button><button id="ast-v-hist" onclick="astView('hist')">📜 History</button></div>
+      <button class="mm-btn ok" onclick="astStockOpen(1)">＋ Add Stock</button>
+      <button class="mm-btn ghost" style="color:var(--danger)" onclick="astStockOpen(-1)">－ Remove Stock</button>
+    </div>
+    <div class="ast-types" id="ast-types"></div>
+    <div class="mm-pills">
+      <button class="mm-pill on" data-f="all" onclick="astFilter('all')">All</button>
+      <button class="mm-pill" data-f="Assigned" onclick="astFilter('Assigned')">With User</button>
+      <button class="mm-pill" data-f="Returned" onclick="astFilter('Returned')">Returned</button>
+      <input class="mm-search" id="ast-q" placeholder="🔍 Search user, serial, model…" oninput="astRender()">
+      <button class="mm-btn gold" onclick="astOpen()">＋ New Asset</button>
+      <button class="mm-btn ok" onclick="astPrevOpen()">⏪ Add Previous</button>
+      <button class="mm-btn ghost" onclick="astExport()">⬇ Excel</button>
+      <button class="mm-btn ghost" onclick="dsRepOpen()">🔧 Report Issue</button>
+    </div>
+    <div class="mm-panel" id="ast-listview"><div class="mm-scroll"><table class="mm-tbl" id="ast-tbl"></table></div></div>
+    <div id="ast-dateview" style="display:none"></div>
+    <div id="ast-histview" style="display:none"></div>
+    <div id="ast-repview" style="display:none"><div class="mm-pills" id="ast-rpills"></div><div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl" id="ast-rtbl"></table></div></div></div>
+    <div class="mm-panel" id="ast-stockview" style="display:none"><div class="mm-scroll"><table class="mm-tbl" id="ast-stbl"></table></div></div>
+    <div id="ast-err" style="color:var(--danger);font-size:12px;margin-top:8px"></div>
+  </div>
+
+  <!-- ===== DESK SETUP ===== -->
+  <div class="panel" id="panel-desks">
+    <div class="mm-bar">
+      <div class="mm-seg"><button id="ds-v-desks" class="on" onclick="dsView('desks')">🪑 Desks</button><button id="ds-v-sum" onclick="dsView('sum')">📊 Summary</button><button id="ds-v-rep" onclick="dsView('rep')">🔧 Damaged / Repair</button></div>
+      <button class="mm-btn gold" onclick="dsSiteOpen()">＋ Add Site</button>
+      <button class="mm-btn ghost" id="ds-edit-site-btn" onclick="dsSiteOpen(true)">✏️ Edit Site</button>
+      <button class="mm-btn ghost" id="ds-del-site-btn" style="color:var(--danger)" onclick="dsSiteDeleteSel()">🗑 Delete Site</button>
+      <button class="mm-btn ghost" onclick="dsRepOpen()">＋ Report Issue</button>
+      <span id="ds-err" style="color:var(--danger);font-size:12px"></span>
+    </div>
+    <div class="mm-kpis" id="ds-kpis"></div>
+    <div id="ds-desks-view">
+      <div class="mm-pills" id="ds-sitepills"></div>
+      <div class="mm-pills"><input class="mm-search" style="margin-left:0" id="ds-q" placeholder="🔍 Search desk, user, serial…" oninput="dsRenderDesks()"></div>
+      <div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl ds-tbl" id="ds-tbl"></table></div></div>
+    </div>
+    <div id="ds-sum-view" style="display:none"><div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl ds-sum" id="ds-stbl"></table></div></div></div>
+    <div id="ds-rep-view" style="display:none">
+      <div class="mm-pills" id="ds-rpills"></div>
+      <div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl" id="ds-rtbl"></table></div></div>
+    </div>
+  </div>
+
+  <!-- ===== SERVER & STORE ===== -->
+  <div class="panel" id="panel-infra">
+    <div class="mm-kpis" id="inf-kpis"></div>
+    <div class="mm-bar">
+      <button class="mm-btn gold" onclick="infOpen()">＋ Add Item</button>
+      <select id="inf-loc" class="mm-search" style="margin-left:0;max-width:240px" onchange="infRender()"><option value="">All locations</option></select>
+      <input class="mm-search" style="margin-left:0" id="inf-q" placeholder="🔍 Search name, serial, IP, location…" oninput="infRender()">
+      <span id="inf-err" style="color:var(--danger);font-size:12px"></span>
+    </div>
+    <div class="ast-types" id="inf-cats"></div>
+    <div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl" id="inf-tbl"></table></div></div>
+  </div>
+
+  <!-- ===== USERS ===== -->
+  <div class="panel" id="panel-users">
+    <div class="mm-kpis" id="usr-kpis"></div>
+    <div class="mm-bar">
+      <button class="mm-btn gold" onclick="usrOpen()">＋ Add User</button>
+      <input class="mm-search" style="margin-left:0" id="usr-q" placeholder="🔍 Search name, site…" oninput="usrRender()">
+      <span id="usr-err" style="color:var(--danger);font-size:12px"></span>
+    </div>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:10px">Names are collected automatically from Asset Tracker and Desk Setup. A person who appears at several sites is counted once. Set each person's type using the dropdown.</div>
+    <div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl" id="usr-tbl"></table></div></div>
+  </div>
+
+  <!-- ===== CHANGE NOTES ===== -->
+  <div class="panel" id="panel-notes">
+    <div class="mm-kpis" id="nt-kpis"></div>
+    <div class="mm-panel" style="margin-bottom:14px"><div class="mm-pbody">
+      <div style="font-size:12px;color:var(--mu);margin-bottom:10px">Note down anything you want changed, added or fixed in this tracker. When you are ready, press <b>Copy open notes</b> and paste them all to Claude in one go.</div>
+      <div class="mm-add" style="flex-wrap:wrap">
+        <select id="nt-area" style="max-width:190px"></select>
+        <select id="nt-pri" style="max-width:120px"><option>Normal</option><option>High</option><option>Low</option></select>
+        <input id="nt-text" placeholder="What needs to change? (press Enter to add)" onkeydown="if(event.key==='Enter')ntAdd()">
+        <button class="mm-btn" onclick="ntAdd()">Add</button>
+      </div>
+    </div></div>
+    <div class="mm-pills">
+      <button class="mm-pill on" data-f="Open" onclick="ntFilter('Open')">Open</button>
+      <button class="mm-pill" data-f="Done" onclick="ntFilter('Done')">Done</button>
+      <button class="mm-pill" data-f="all" onclick="ntFilter('all')">All</button>
+      <input class="mm-search" id="nt-q" placeholder="🔍 Search…" oninput="ntRender()">
+      <button class="mm-btn ok" onclick="ntCopy()">📋 Copy open notes</button>
+      <span id="nt-err" style="color:var(--danger);font-size:12px"></span>
+    </div>
+    <div class="mm-panel"><div class="mm-scroll"><table class="mm-tbl" id="nt-tbl"></table></div></div>
+  </div>
+
+  <div class="panel" id="panel-mytasks">
+    <div class="mt-center">
+      <div class="mt-box">
+        <div class="mt-card">
+
+          <!-- HEADER -->
+          <div class="mt-card-hdr">
+            <div>
+              <div class="mt-card-title">📝 My Tasks</div>
+              <div class="mt-card-sub">Personal daily to-do — just for you</div>
+            </div>
+            <div class="mt-card-stats">
+              <div class="mt-cs"><span id="mt-done-cnt">0</span> Done</div>
+              <div class="mt-cs"><span id="mt-pend-cnt">0</span> Pending</div>
+            </div>
+          </div>
+
+          <!-- ADD ROW -->
+          <div class="mt-add-row">
+            <input type="text" id="mt-task" class="mt-add-inp" placeholder="+ Add a task...">
+            <input type="date" id="mt-date" class="mt-add-date">
+            <button class="mt-add-go" onclick="mtAdd()">Add</button>
+          </div>
+
+          <!-- FILTERS -->
+          <div class="mt-frow">
+            <button class="mt-fb on"  id="mtf-all"     onclick="mtFilter('all',this)">All</button>
+            <button class="mt-fb"     id="mtf-pending"  onclick="mtFilter('pending',this)">⏳ Pending</button>
+            <button class="mt-fb"     id="mtf-done"     onclick="mtFilter('done',this)">✅ Done</button>
+            <button class="mt-fb"     id="mtf-today"    onclick="mtFilter('today',this)">📅 Today</button>
+          </div>
+
+          <!-- LIST -->
+          <div class="mt-list" id="mt-list-wrap">
+            <div class="mt-empty">Loading...</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- EDIT MODAL -->
+<div class="mov" id="edit-modal">
+  <div class="mbox">
+    <div class="mhdr"><div class="mttl">✏️ Edit Task</div><button class="mx" onclick="closeEdit()">✕</button></div>
+    <div class="fgrid">
+      <div class="fg"><label>📅 Date</label><input type="date" id="e-date"></div>
+      <div class="fg"><label>🗂 Task Title</label><input type="text" id="e-task"></div>
+      <div class="fg"><label>👤 Users</label><input type="text" id="e-users"></div>
+      <div class="fg s3"><label>📝 Description</label><textarea id="e-desc"></textarea></div>
+      <div class="fg s3"><label>✅ Resolution</label><textarea id="e-res"></textarea></div>
+      <div class="fg"><label>🔥 Priority</label><div class="crow">
+        <button class="chip cep-Low"      onclick="setChip(this,'ep','Low')">🟢 Low</button>
+        <button class="chip cep-Medium"   onclick="setChip(this,'ep','Medium')">🟡 Medium</button>
+        <button class="chip cep-High"     onclick="setChip(this,'ep','High')">🔴 High</button>
+        <button class="chip cep-Critical" onclick="setChip(this,'ep','Critical')">🚨 Critical</button>
+      </div></div>
+      <div class="fg"><label>📌 Status</label><div class="crow">
+        <button class="chip ces-Open"       onclick="setChip(this,'es','Open')">Open</button>
+        <button class="chip ces-InProgress" onclick="setChip(this,'es','In Progress')">In Progress</button>
+        <button class="chip ces-Resolved"   onclick="setChip(this,'es','Resolved')">Resolved</button>
+        <button class="chip ces-Closed"     onclick="setChip(this,'es','Closed')">Closed</button>
+        <button class="chip ces-Escalated"  onclick="setChip(this,'es','Escalated')">Escalated</button>
+      </div></div>
+      <div class="fg"><label>🏷 Category</label><select id="e-cat">
+        <option value="">— Select —</option>
+        <option>Software / App</option><option>Hardware</option><option>Network</option>
+        <option>Access / Permissions</option><option>Data Issue</option>
+        <option>Process / Workflow</option><option>Client Request</option>
+        <option>Internal Task</option><option>Other</option>
+      </select></div>
+      <div class="fg s2"><label>💬 Remarks</label><textarea id="e-rmk" style="height:54px"></textarea></div>
+      <div class="fg"><label>📆 Follow-up</label><input type="date" id="e-followup"></div>
+      <div class="fg"><label>👷 Assigned To</label><input type="text" id="e-assigned"></div>
+    </div>
+    <div class="factions"><button class="btn-a" onclick="saveEdit()">💾 Save Changes</button><button class="btn-m" onclick="closeEdit()">Cancel</button></div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="mov" id="view-modal">
+  <div class="mbox">
+    <div class="mhdr"><div class="mttl">👁 Task Details</div><button class="mx" onclick="closeView()">✕</button></div>
+    <div class="vm-grid" id="view-body"></div>
+    <div class="factions"><button class="btn-n" onclick="editFromView()">✏️ Edit This Task</button><button class="btn-m" onclick="closeView()">Close</button></div>
+  </div>
+</div>
+
+
+<!-- Meeting modals -->
+<div class="mm-ov" id="mm-newov"><div class="mm-modal">
+  <h3 id="mm-newttl">🤝 New Meeting</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Meeting Date</label><input type="date" id="mm-nd"></div>
+    <div class="f"><label>Title</label><input id="mm-nt" placeholder="Weekly meeting"></div>
+    <div class="f full" id="mm-carrywrap"><label class="mm-chk"><input type="checkbox" id="mm-nc" checked> Carry over unfinished points from earlier meetings</label></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('mm-newov')">Cancel</button><button class="mm-btn" onclick="mmSaveMeeting()">Save</button></div>
+</div></div>
+<div class="mm-ov" id="mm-ptov"><div class="mm-modal">
+  <h3>✏️ Edit Point</h3>
+  <div class="mm-mg">
+    <div class="f full"><label>Topic</label><input id="mm-pt-topic"></div>
+    <div class="f full"><label>Manager's Comments / Suggestions / Advice</label><textarea id="mm-pt-cmt" style="height:110px"></textarea></div>
+    <div class="f"><label>Status</label><select id="mm-pt-st"></select></div>
+    <div class="f"><label>Date Added</label><input type="date" id="mm-pt-date"></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('mm-ptov')">Cancel</button><button class="mm-btn" onclick="mmSavePoint()">Save</button></div>
+</div></div>
+<!-- Previous-data quick form (multi item) -->
+<div class="mm-ov" id="ast-pov"><div class="mm-modal" style="max-width:760px">
+  <h3>⏪ Add Previously Given Assets</h3>
+  <div class="mm-mg" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="f"><label>User Name</label><input id="ast-pu" autocomplete="off"></div>
+    <div class="f"><label>Location</label><input id="ast-pl" list="ast-sites" placeholder="Dubai Office…"></div>
+    <div class="f"><label>Date Given (if known)</label><input type="date" id="ast-pd"></div>
+  </div>
+  <div style="margin:16px 0 6px;font-family:var(--fh);font-size:12px;font-weight:800;color:var(--navy)">Items for this user</div>
+  <div class="ast-prow ast-prow-h"><span>Type</span><span>Brand / Model</span><span>Serial No.</span><span>Asset Tag</span><span>Cond.</span><span></span></div>
+  <div id="ast-prows"></div>
+  <button class="mm-btn ghost" style="margin-top:8px" onclick="astPrevRow()">＋ Add another item</button>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('ast-pov')">Cancel</button><button class="mm-btn gold" onclick="astPrevSave(true)">Save &amp; New User</button><button class="mm-btn" onclick="astPrevSave(false)">Save All</button></div>
+  <div id="ast-pcount" style="margin-top:10px;font-size:12px;color:var(--ok);font-family:var(--fm);text-align:right"></div>
+</div></div>
+<!-- Site modal -->
+<div class="mm-ov" id="ds-sov"><div class="mm-modal">
+  <h3 id="ds-sttl">🏢 Add Site</h3>
+  <div class="mm-mg">
+    <div class="f full" id="ds-presetwrap"><label>Quick pick</label><select id="ds-preset" onchange="dsPreset()"><option value="">— Custom —</option><option value="Dubai Office|DXP">Dubai Office (DXP)</option><option value="Technomak|TMK">Technomak (TMK)</option><option value="Drydocks|DDC">Drydocks (DDC)</option><option value="Fabtech|FTC">Fabtech (FTC)</option></select></div>
+    <div class="f"><label>Site Name</label><input id="ds-sname"></div>
+    <div class="f"><label>Site Code</label><input id="ds-scode" maxlength="6" placeholder="e.g. DXP"></div>
+    <div class="f full"><label>Total Number of Desks</label><input type="number" min="0" max="500" id="ds-scount" value="10"></div>
+    <div class="f full"><label>Site Type</label><select id="ds-stype"><option>Site</option><option>Office</option></select></div>
+    <div class="f"><label>Monitors / desk</label><input type="number" min="0" max="4" id="ds-smon" value="1"></div>
+    <div class="f"><label>Docking / desk</label><input type="number" min="0" max="4" id="ds-sdock" value="1"></div>
+    <div class="f"><label>Keyboards / desk</label><input type="number" min="0" max="4" id="ds-skb" value="1"></div>
+  </div>
+  <div id="ds-snote" style="font-size:11px;color:var(--mu);margin-top:10px"></div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" id="ds-sdel" style="color:var(--danger);margin-right:auto;display:none" onclick="dsSiteDelete()">🗑 Delete Site</button><button class="mm-btn ghost" onclick="mmClose('ds-sov')">Cancel</button><button class="mm-btn" onclick="dsSiteSave()">Save</button></div>
+</div></div>
+<!-- Repair modal -->
+<div class="mm-ov" id="ds-rov"><div class="mm-modal">
+  <h3 id="ds-rttl">🔧 Report Damaged Item</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Item Type</label><select id="ds-rtype"></select></div>
+    <div class="f"><label>Serial / Tag / MAC</label><input id="ds-rsn"></div>
+    <div class="f"><label>Site</label><select id="ds-rsite"></select></div>
+    <div class="f"><label>Desk</label><input id="ds-rdesk" placeholder="e.g. DXP-05"></div>
+    <div class="f"><label>User</label><input id="ds-ruser"></div>
+    <div class="f"><label>Status</label><select id="ds-rstat"><option>Damaged</option><option>Under repair</option><option>Repaired</option><option>Scrapped</option></select></div>
+    <div class="f full"><label>Issue / What happened</label><input id="ds-rissue" placeholder="e.g. no display, cracked screen, keys not working"></div>
+    <div class="f"><label>Date Reported</label><input type="date" id="ds-rdate"></div>
+    <div class="f"><label>Notes</label><input id="ds-rnotes" placeholder="vendor, cost, ticket…"></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('ds-rov')">Cancel</button><button class="mm-btn" onclick="dsRepSave()">Save</button></div>
+</div></div>
+<!-- Server & Store modal -->
+<div class="mm-ov" id="inf-ov"><div class="mm-modal" style="max-width:600px">
+  <h3 id="inf-ttl">🗄 Add Item</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Category</label><select id="inf-cat"></select></div>
+    <div class="f"><label>Status</label><select id="inf-st"><option>Active</option><option>Spare / In stock</option><option>Faulty</option><option>Decommissioned</option></select></div>
+    <div class="f full"><label>Name / What is it</label><input id="inf-name" placeholder="e.g. File Server 01, Cisco 2960 switch, 16GB RAM sticks"></div>
+    <div class="f"><label>Brand / Model</label><input id="inf-model"></div>
+    <div class="f"><label>Quantity</label><input type="number" min="1" id="inf-qty" value="1"></div>
+    <div class="f"><label>Site</label><input id="inf-site" list="ast-sites" placeholder="Dubai Office…"></div>
+    <div class="f"><label>Exact Location</label><input id="inf-loc2" placeholder="Server room / Rack 2 U10 / Store shelf B"></div>
+    <div class="f"><label>Serial Number</label><input id="inf-sn"></div>
+    <div class="f"><label>IP / MAC</label><input id="inf-ip"></div>
+    <div class="f"><label>Warranty / Support Until</label><input type="date" id="inf-war"></div>
+    <div class="f"><label>Purpose / Notes</label><input id="inf-notes" placeholder="What it runs / is used for"></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('inf-ov')">Cancel</button><button class="mm-btn" onclick="infSave()">Save</button></div>
+</div></div>
+<!-- Restore modal -->
+<div class="mm-ov" id="bk-ov"><div class="mm-modal" style="max-width:480px">
+  <h3>⬆ Restore from Backup</h3>
+  <div id="bk-info" style="font-size:13px;line-height:1.7"></div>
+  <div style="margin-top:12px;font-size:12px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.4);border-radius:9px;padding:10px 12px">Restore <b>adds and overwrites</b> records that are in the file. It never deletes anything that is already in the tracker. Records with the same ID are replaced by the backup version; records in the file without an ID are added as new.</div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('bk-ov')">Cancel</button><button class="mm-btn ok" id="bk-go" onclick="bkRestore()">Restore Now</button></div>
+</div></div>
+<!-- User modal -->
+<div class="mm-ov" id="usr-ov"><div class="mm-modal" style="max-width:420px">
+  <h3>👤 Add User</h3>
+  <div class="mm-mg">
+    <div class="f full"><label>Name</label><input id="usr-name"></div>
+    <div class="f"><label>Type</label><select id="usr-type"></select></div>
+    <div class="f full"><label>Site(s) — tick all that apply</label><div id="usr-site" style="display:flex;flex-wrap:wrap;gap:10px 16px"></div></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('usr-ov')">Cancel</button><button class="mm-btn" onclick="usrSave()">Save</button></div>
+</div></div>
+<!-- User sites modal -->
+<div class="mm-ov" id="usr-sov"><div class="mm-modal" style="max-width:420px">
+  <h3 id="usr-sttl">📍 Sites</h3>
+  <div style="font-size:12px;color:var(--mu);margin-bottom:10px">Tick every site this person works at. A person at several sites is still counted once in the total.</div>
+  <div id="usr-schecks" style="display:flex;flex-wrap:wrap;gap:10px 16px"></div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('usr-sov')">Cancel</button><button class="mm-btn" onclick="usrSitesSave()">Save</button></div>
+</div></div>
+<!-- Note edit modal -->
+<div class="mm-ov" id="nt-ov"><div class="mm-modal">
+  <h3>✏️ Edit Note</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Area</label><select id="nt-earea"></select></div>
+    <div class="f"><label>Priority</label><select id="nt-epri"><option>Normal</option><option>High</option><option>Low</option></select></div>
+    <div class="f full"><label>Note</label><textarea id="nt-etext" style="height:110px"></textarea></div>
+    <div class="f"><label>Status</label><select id="nt-estat"><option>Open</option><option>Done</option></select></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('nt-ov')">Cancel</button><button class="mm-btn" onclick="ntSave()">Save</button></div>
+</div></div>
+<!-- Return modal -->
+<div class="mm-ov" id="ast-rov"><div class="mm-modal" style="max-width:440px">
+  <h3>↩ Asset Returned</h3>
+  <div id="ast-rinfo" style="background:var(--sf2);border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:14px"></div>
+  <div class="mm-mg">
+    <div class="f"><label>Date Returned</label><input type="date" id="ast-rdate"></div>
+    <div class="f"><label>Condition on Return</label><select id="ast-rcond"><option>Good</option><option>Minor damage</option><option>Needs repair</option><option>Damaged / Scrap</option><option>Lost</option></select></div>
+    <div class="f full"><label>Return Note</label><input id="ast-rnote" placeholder="Reason: resigned, upgraded, faulty…"></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('ast-rov')">Cancel</button><button class="mm-btn ok" onclick="astRetSave()">Confirm Return</button></div>
+</div></div>
+<!-- Stock modal -->
+<div class="mm-ov" id="ast-sov"><div class="mm-modal">
+  <h3 id="ast-sttl">📦 Add Stock</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Asset Type</label><select id="ast-stype"></select></div>
+    <div class="f"><label>Or new type</label><input id="ast-snew" placeholder="e.g. Router"></div>
+    <div class="f full"><label>Brand / Model</label><input id="ast-smodel" placeholder="e.g. Logitech M185"></div>
+    <div class="f"><label>Quantity</label><input type="number" min="1" id="ast-sqty" value="1"></div>
+    <div class="f"><label>Date</label><input type="date" id="ast-sdate"></div>
+    <div class="f full"><label id="ast-snotel">Note (supplier, PO, etc.)</label><input id="ast-snote"></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('ast-sov')">Cancel</button><button class="mm-btn" onclick="astStockSave()">Save</button></div>
+</div></div>
+<!-- Asset modal -->
+<div class="mm-ov" id="ast-ov"><div class="mm-modal">
+  <h3 id="ast-mttl">💻 New Asset</h3>
+  <div class="mm-mg">
+    <div class="f"><label>Asset Type</label><select id="ast-type"></select></div>
+    <div class="f"><label>Condition</label><select id="ast-cond"><option>New</option><option>Used</option><option>Refurbished</option></select></div>
+    <div class="f full"><label>Brand / Model</label><input id="ast-model" placeholder="e.g. Dell Latitude 5440"></div>
+    <div class="f"><label>Serial Number</label><input id="ast-serial"></div>
+    <div class="f"><label>Asset Tag / No.</label><input id="ast-tag" placeholder="e.g. DXB-LT-014"></div>
+    <div class="f"><label>Given To (User)</label><input id="ast-user"></div>
+    <div class="f"><label>Department / Site</label><input id="ast-dept" list="ast-sites" placeholder="Dubai Office…"><datalist id="ast-sites"><option>Dubai Office</option><option>Perenco</option><option>Technomak</option><option>Fabtech</option><option>Drydocks</option><option>Lamprell</option></datalist></div>
+    <div class="f"><label>Date Given</label><input type="date" id="ast-given"></div>
+    <div class="f"><label>Date Returned</label><input type="date" id="ast-ret"></div>
+    <div class="f full"><label>Notes</label><textarea id="ast-notes" style="height:60px" placeholder="Accessories, charger, bag, issues…"></textarea></div>
+  </div>
+  <div class="mm-mfoot"><button class="mm-btn ghost" onclick="mmClose('ast-ov')">Cancel</button><button class="mm-btn" onclick="astSave()">Save</button></div>
+</div></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ── CONFIG ──
+const DB = 'https://dixstone-dubai-tasks-default-rtdb.firebaseio.com/tasks';
+let tasks = [], selP='Medium', selS='Open', editKey=null, editP='Medium', editS='Open', viewKey=null;
+let openDates = new Set(), dfFilters = new Set(['all']), afFilters = new Set(['all']), firstLoad=true;
+let rpPeriod = 'today';
+
+// ── HELPERS ──
+const $ = id => document.getElementById(id);
+const set = (id,v) => { const e=$(id); if(e) e.textContent=v; };
+const todayStr = () => new Date().toISOString().slice(0,10);
+const X = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hi = (s,q) => {
+  if(!q||!s) return X(s);
+  const safe=X(s), ql=q.toLowerCase(), sl=safe.toLowerCase();
+  if(sl.indexOf(ql)===-1) return safe;
+  let out='',i=0;
+  while(i<safe.length){
+    if(safe.substring(i,i+ql.length).toLowerCase()===ql){
+      out+='<mark>'+safe.substring(i,i+ql.length)+'</mark>';
+      i+=ql.length;
+    } else { out+=safe[i]; i++; }
+  }
+  return out;
+};
+
+// Format date helpers — defined as functions (hoisted) so always available
+function fmtLong(d) {
+  if(!d) return '—';
+  const [y,m,day]=d.split('-');
+  const mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dw=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return dw[new Date(+y,+m-1,+day).getDay()]+', '+parseInt(day)+' '+mo[+m-1]+' '+y;
+}
+function fmtShort(d) {
+  if(!d) return '—';
+  const [y,m,day]=d.split('-');
+  return parseInt(day)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+y;
+}
+
+const bMap={'Open':'b-Open','In Progress':'b-In-Progress','Resolved':'b-Resolved','Closed':'b-Closed','Escalated':'b-Escalated'};
+const pdMap={'Low':'pd-Low','Medium':'pd-Medium','High':'pd-High','Critical':'pd-Critical'};
+const spMap={'Open':'sp-open','In Progress':'sp-prog','Resolved':'sp-res','Closed':'sp-closed','Escalated':'sp-esc'};
+const rbMap={'Open':'rb-Open','In Progress':'rb-In-Progress','Resolved':'rb-Resolved','Closed':'rb-Closed','Escalated':'rb-Escalated'};
+const rpdMap={'Low':'rpd-Low','Medium':'rpd-Medium','High':'rpd-High','Critical':'rpd-Critical'};
+const clsMap={'all':'fa','Open':'fo','In Progress':'fp','Resolved':'fr','Closed':'fc','Escalated':'fe'};
+
+// ── FETCH ──
+async function fetchTasks() {
+  try {
+    const res = await fetch(DB+'.json?t='+Date.now());
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data = await res.json();
+    tasks = [];
+    if(data && typeof data==='object')
+      Object.entries(data).forEach(([k,v])=>{ if(v&&typeof v==='object') tasks.push({fbKey:k,...v}); });
+    tasks.sort((a,b)=>(b.id||0)-(a.id||0));
+    $('cdot').style.background='#34d399';
+    set('ctxt','Live · Firebase · '+tasks.length+' tasks');
+    set('s-open',  tasks.filter(t=>t.status==='Open').length);
+    set('s-prog',  tasks.filter(t=>t.status==='In Progress').length);
+    set('s-res',   tasks.filter(t=>t.status==='Resolved').length);
+    set('s-esc',   tasks.filter(t=>t.status==='Escalated').length);
+    set('tc1', tasks.length); set('tc2', tasks.length);
+    if(firstLoad){
+      const td=todayStr();
+      openDates.add(tasks.some(t=>t.date===td)?td:(tasks[0]?.date||td));
+      firstLoad=false;
+    }
+    // Update report connection status
+    const rpDot=$('rp-dot'), rpTxt=$('rp-txt');
+    if(rpDot) rpDot.style.background='#34d399';
+    if(rpTxt) rpTxt.textContent='Connected · Firebase · '+tasks.length+' tasks loaded';
+    const rpMsg=$('rp-msg');
+    if(rpMsg && rpMsg.textContent.includes('Loading')) rpMsg.textContent='Ready — select period and generate';
+    // Re-render active panel
+    const active = document.querySelector('.panel.active');
+    if(active){
+      if(active.id==='panel-date') renderDate();
+      if(active.id==='panel-all')  renderAllTable();
+    }
+  } catch(e){
+    $('cdot').style.background='#f87171';
+    set('ctxt','Error: '+e.message);
+  }
+}
+
+// ── TAB ──
+window.tfLast = 'entry';
+window.goTab = t => {
+  const TF=['entry','date','all','report'];const isTF=TF.indexOf(t)>-1;
+  if(isTF)window.tfLast=t;
+  try{localStorage.setItem('dxLastTab',t);}catch(e){}
+  document.querySelectorAll('.tabs .tbtn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===(isTF?'tasks':t)));
+  $('tf-sub').classList.toggle('show',isTF);
+  document.querySelectorAll('.tf-sub .tbtn').forEach(b=>b.classList.toggle('active',b.dataset.sub===t));
+  ['entry','date','all','report','mytasks','itmeet','assets','desks','infra','users','notes'].forEach(p=>{
+    const el=$('panel-'+p); if(el) el.classList.toggle('active',p===t);
+  });
+  if(t==='date')   renderDate();
+  if(t==='all')    renderAllTable();
+  if(t==='report') initReport();
+  if(t==='mytasks') mtLoad();
+  if(t==='itmeet') mmLoad();
+  if(t==='assets'||t==='desks'||t==='infra'||t==='users'||t==='notes') astLoad();
+};
+
+// ── FILTER ──
+function toggleF(set_,hintId,pfx,val){
+  if(val==='all'){set_.clear();set_.add('all');}
+  else{set_.delete('all');set_.has(val)?set_.delete(val):set_.add(val);if(!set_.size)set_.add('all');}
+  ['all','Open','In Progress','Resolved','Closed','Escalated'].forEach(k=>{
+    const btn=$(pfx+(k==='In Progress'?'InProgress':k));
+    if(!btn) return;
+    btn.className='fbtn';
+    if(set_.has('all')&&k==='all') btn.classList.add('fa');
+    else if(!set_.has('all')&&set_.has(k)) btn.classList.add(clsMap[k]);
+  });
+  const h=$(hintId);
+  if(h) h.textContent=set_.has('all')?'Click multiple to combine':[...set_].join(' + ')+' selected';
+}
+window.toggleDF = v => { toggleF(dfFilters,'df-hint','df-',v); renderDate(); };
+window.toggleAF = v => { toggleF(afFilters,'af-hint','af-',v); renderAllTable(); };
+function applyF(list,set_){ return set_.has('all')?list:list.filter(t=>set_.has(t.status)); }
+
+// ── RENDER DATE ──
+function renderDate(){
+  const acc=$('date-acc'); if(!acc) return;
+  const q=($('date-srch')||{value:''}).value.toLowerCase().trim();
+  let base=q?tasks.filter(t=>[t.task,t.users,t.desc,t.resolution,t.remarks,t.assigned,t.category,t.status,t.priority].join(' ').toLowerCase().includes(q)):tasks;
+  const list=applyF(base,dfFilters);
+  if(!list.length){acc.innerHTML='<div style="text-align:center;padding:50px;color:var(--mu)">No tasks match.</div>';return;}
+  const groups={};
+  list.forEach(t=>{const d=t.date||'Unknown';if(!groups[d])groups[d]=[];groups[d].push(t);});
+  const dates=Object.keys(groups).sort((a,b)=>b>a?1:-1);
+  const today=todayStr();
+  acc.innerHTML=dates.map(date=>{
+    const dt=groups[date],isToday=date===today,isOpen=openDates.has(date);
+    const sc={};dt.forEach(t=>{sc[t.status]=(sc[t.status]||0)+1;});
+    const pills=Object.entries(sc).map(([s,n])=>`<span class="sp-pill ${spMap[s]||'sp-open'}">${n} ${s}</span>`).join('');
+    const rows=dt.map((t,i)=>`<tr class="tr">
+      <td class="tn">${i+1}</td><td class="td">${fmtShort(t.date)}</td>
+      <td class="tt">${hi(t.task,q)}</td><td class="tc">${hi(t.category||'—',q)}</td>
+      <td class="tc"><span class="pd ${pdMap[t.priority]||'pd-Medium'}"></span>${t.priority||'Medium'}</td>
+      <td class="tu">${hi(t.users||'—',q)}</td><td class="tde">${hi(t.desc||'—',q)}</td>
+      <td class="tde">${hi(t.resolution||'—',q)}</td>
+      <td class="tc"><span class="badge ${bMap[t.status]||'b-Open'}">${t.status||'Open'}</span></td>
+      <td class="tc">${hi(t.assigned||'—',q)}</td>
+      <td class="tc">${t.followup?fmtShort(t.followup):'—'}</td>
+      <td class="tde">${hi(t.remarks||'—',q)}</td>
+      <td class="ta"><div class="ta-col">
+        <button class="abt" onclick="openView('${t.fbKey}')">👁 View</button>
+        <button class="abt" onclick="openEdit('${t.fbKey}')">✏️ Edit</button>
+        <button class="abt del" onclick="delTask('${t.fbKey}')">🗑 Del</button>
+      </div></td>
+    </tr>`).join('');
+    return `<div class="dg">
+      <div class="dg-hdr ${isOpen?'open':''} ${isToday?'today':''}" data-date="${date}" onclick="tglDG(this,'${date}')">
+        <div class="dg-l"><span style="font-size:20px">${isToday?'🔴':'📅'}</span>
+          <div><div class="dg-dlbl">${isToday?'TODAY — ':''}${fmtLong(date)}</div>
+          <div class="dg-dsub">${dt.length} task${dt.length!==1?'s':''} · ${date}</div></div>
+        </div>
+        <div class="dg-r"><div class="spp">${pills}</div>
+          <span class="dg-cnt">${dt.length}</span><span class="dg-chv">▼</span>
+        </div>
+      </div>
+      <div class="dg-body ${isOpen?'open':''}">
+        <table class="itbl"><thead><tr><th>#</th><th>Date</th><th>Task/Problem</th><th>Category</th><th>Priority</th><th>Users</th><th>Description</th><th>Resolution</th><th>Status</th><th>Assigned</th><th>Follow-up</th><th>Remarks</th><th>Actions</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      </div></div>`;
+  }).join('');
+}
+window.tglDG=(hdr,date)=>{hdr.classList.toggle('open');hdr.nextElementSibling.classList.toggle('open');hdr.classList.contains('open')?openDates.add(date):openDates.delete(date);};
+window.expandAll=()=>{document.querySelectorAll('.dg-hdr').forEach(h=>{h.classList.add('open');if(h.dataset.date)openDates.add(h.dataset.date);});document.querySelectorAll('.dg-body').forEach(b=>b.classList.add('open'));};
+window.collapseAll=()=>{document.querySelectorAll('.dg-hdr').forEach(h=>{h.classList.remove('open');if(h.dataset.date)openDates.delete(h.dataset.date);});document.querySelectorAll('.dg-body').forEach(b=>b.classList.remove('open'));};
+
+// ── RENDER ALL TABLE ──
+function renderAllTable(){
+  const tbody=$('all-tbody'); if(!tbody) return;
+  const q=($('all-srch')||{value:''}).value.toLowerCase().trim();
+  let list=applyF(tasks,afFilters);
+  if(q) list=list.filter(t=>[t.task,t.users,t.desc,t.resolution,t.remarks,t.assigned,t.category,t.status,t.priority].join(' ').toLowerCase().includes(q));
+  if(!list.length){tbody.innerHTML='<tr><td colspan="13" style="text-align:center;padding:40px;color:var(--mu);font-style:italic">No tasks match.</td></tr>';return;}
+  tbody.innerHTML=list.map((t,i)=>`<tr class="tr">
+    <td class="tn">${i+1}</td><td class="td">${fmtShort(t.date)}</td>
+    <td class="tt">${hi(t.task,q)}</td><td class="tc">${hi(t.category||'—',q)}</td>
+    <td class="tc"><span class="pd ${pdMap[t.priority]||'pd-Medium'}"></span>${t.priority||'Medium'}</td>
+    <td class="tu">${hi(t.users||'—',q)}</td><td class="tde">${hi(t.desc||'—',q)}</td>
+    <td class="tde">${hi(t.resolution||'—',q)}</td>
+    <td class="tc"><span class="badge ${bMap[t.status]||'b-Open'}">${t.status||'Open'}</span></td>
+    <td class="tc">${hi(t.assigned||'—',q)}</td>
+    <td class="tc">${t.followup?fmtShort(t.followup):'—'}</td>
+    <td class="tde">${hi(t.remarks||'—',q)}</td>
+    <td class="ta"><div class="ta-col">
+      <button class="abt" onclick="openView('${t.fbKey}')">👁 View</button>
+      <button class="abt" onclick="openEdit('${t.fbKey}')">✏️ Edit</button>
+      <button class="abt del" onclick="delTask('${t.fbKey}')">🗑 Del</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+// ── ADD ──
+window.addEntry = async () => {
+  const task=$('f-task').value.trim(), desc=$('f-desc').value.trim();
+  if(!task||!desc){alert('Please fill Task Title and Description.');return;}
+  try{
+    await fetch(DB+'.json',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:Date.now(),date:$('f-date').value||todayStr(),task,
+        users:$('f-users').value.trim(),desc,resolution:$('f-res').value.trim(),
+        priority:selP,status:selS,category:$('f-cat').value,
+        remarks:$('f-rmk').value.trim(),followup:$('f-followup').value,
+        assigned:$('f-assigned').value.trim(),createdAt:new Date().toISOString()})});
+    toast('✅ Task saved!'); clearForm(); await fetchTasks();
+  }catch(e){toast('❌ '+e.message);}
+};
+
+// ── DELETE ──
+window.delTask = async fbKey => {
+  if(!confirm('Delete this task?')) return;
+  try{await fetch(DB+'/'+fbKey+'.json',{method:'DELETE'}); toast('🗑 Deleted.'); await fetchTasks();}
+  catch(e){toast('❌ '+e.message);}
+};
+
+// ── CHIPS ──
+window.setChip = (el,pfx,val) => {
+  const base = pfx==='p'?'cp-':pfx==='s'?'cs-':pfx==='ep'?'cep-':'ces-';
+  document.querySelectorAll(`.chip[class*="${base}"]`).forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(pfx==='p') selP=val;
+  else if(pfx==='s') selS=val;
+  else if(pfx==='ep') editP=val;
+  else editS=val;
+};
+
+// ── CLEAR ──
+window.clearForm = () => {
+  ['f-task','f-users','f-desc','f-res','f-rmk','f-followup','f-assigned'].forEach(id=>$(id).value='');
+  $('f-cat').value=''; $('f-date').valueAsDate=new Date();
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  selP='Medium'; selS='Open';
+};
+
+// ── VIEW ──
+window.openView = fbKey => {
+  const t=tasks.find(x=>x.fbKey===fbKey); if(!t) return;
+  viewKey=fbKey;
+  const r=(l,v,full=false)=>`<div class="vm-row${full?' full':''}"><div class="vm-lbl">${l}</div><div class="vm-val">${v||'—'}</div></div>`;
+  $('view-body').innerHTML=
+    r('📅 Date',fmtLong(t.date))+r('📌 Status',`<span class="badge ${bMap[t.status]||'b-Open'}">${t.status||'Open'}</span>`)+
+    r('🗂 Task',`<strong>${X(t.task)}</strong>`,true)+r('👤 Users',X(t.users))+
+    r('🏷 Category',X(t.category))+r('🔥 Priority',`<span class="pd ${pdMap[t.priority]||'pd-Medium'}"></span>${t.priority||'Medium'}`)+
+    r('📝 Description',X(t.desc),true)+r('✅ Resolution',X(t.resolution),true)+
+    r('👷 Assigned',X(t.assigned))+r('📆 Follow-up',fmtShort(t.followup))+r('💬 Remarks',X(t.remarks),true);
+  $('view-modal').classList.add('open');
+};
+window.closeView=()=>$('view-modal').classList.remove('open');
+window.editFromView=()=>{closeView();if(viewKey)openEdit(viewKey);};
+$('view-modal').addEventListener('click',e=>{if(e.target===$('view-modal'))closeView();});
+
+// ── EDIT ──
+window.openEdit = fbKey => {
+  const t=tasks.find(x=>x.fbKey===fbKey); if(!t) return;
+  editKey=fbKey; editP=t.priority||'Medium'; editS=t.status||'Open';
+  $('e-date').value=t.date||''; $('e-task').value=t.task||''; $('e-users').value=t.users||'';
+  $('e-desc').value=t.desc||''; $('e-res').value=t.resolution||'';
+  $('e-rmk').value=t.remarks||''; $('e-followup').value=t.followup||''; $('e-assigned').value=t.assigned||'';
+  $('e-cat').value=t.category||'';
+  document.querySelectorAll('.chip[class*="cep-"],.chip[class*="ces-"]').forEach(c=>c.classList.remove('on'));
+  const ep=document.querySelector('.cep-'+editP); if(ep) ep.classList.add('on');
+  const esKey=editS.replace(' ','');
+  const es=document.querySelector('.ces-'+esKey); if(es) es.classList.add('on');
+  $('edit-modal').classList.add('open');
+};
+window.closeEdit=()=>{$('edit-modal').classList.remove('open');editKey=null;};
+$('edit-modal').addEventListener('click',e=>{if(e.target===$('edit-modal'))closeEdit();});
+window.saveEdit = async () => {
+  if(!editKey) return;
+  const u={date:$('e-date').value,task:$('e-task').value.trim(),users:$('e-users').value.trim(),
+    desc:$('e-desc').value.trim(),resolution:$('e-res').value.trim(),remarks:$('e-rmk').value.trim(),
+    followup:$('e-followup').value,assigned:$('e-assigned').value.trim(),
+    category:$('e-cat').value,priority:editP,status:editS};
+  if(!u.task||!u.desc){alert('Title and Description required.');return;}
+  try{
+    await fetch(DB+'/'+editKey+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)});
+    toast('✅ Updated!'); closeEdit(); await fetchTasks();
+  }catch(e){toast('❌ '+e.message);}
+};
+
+// ── EXCEL ──
+window.exportExcel = () => {
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.aoa_to_sheet([
+    ['DIXSTONE DUBAI — Task Follow-Up Tracker'],
+    ['Exported: '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' | Total: '+tasks.length],
+    [],
+    ['S.No','Date','Task','Category','Priority','Users','Description','Resolution','Status','Assigned','Follow-up','Remarks'],
+    ...[...tasks].sort((a,b)=>b.id-a.id).map((t,i)=>[i+1,t.date,t.task,t.category||'',t.priority||'Medium',t.users||'',t.desc,t.resolution||'',t.status||'Open',t.assigned||'',t.followup||'',t.remarks||''])
+  ]);
+  ws['!cols']=[{wch:5},{wch:13},{wch:28},{wch:16},{wch:11},{wch:18},{wch:32},{wch:32},{wch:13},{wch:16},{wch:14},{wch:28}];
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:11}},{s:{r:1,c:0},e:{r:1,c:11}}];
+  XLSX.utils.book_append_sheet(wb,ws,'Task Log');
+  XLSX.writeFile(wb,'Dixstone_Tasks_'+todayStr()+'.xlsx');
+};
+
+// ── TOAST ──
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+
+// ── REPORT ──
+window.setRP = (p,el) => {
+  rpPeriod=p;
+  document.querySelectorAll('.rpbtn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const cust=$('rp-cust'); if(cust) cust.classList.toggle('show',p==='custom');
+};
+
+function getRange(){
+  const now=new Date(), y=now.getFullYear(), mo=now.getMonth(), d=now.getDate();
+  if(rpPeriod==='today'){const t=todayStr();return{from:t,to:t,label:fmtLong(t)};}
+  if(rpPeriod==='week'){
+    const day=now.getDay(),diff=d-(day===0?6:day-1);
+    const mon=new Date(y,mo,diff),sun=new Date(y,mo,diff+6);
+    const f=mon.toISOString().slice(0,10),t=sun.toISOString().slice(0,10);
+    return{from:f,to:t,label:'Week: '+fmtShort(f)+' — '+fmtShort(t)};
+  }
+  if(rpPeriod==='month'){
+    const f=new Date(y,mo,1).toISOString().slice(0,10),t=new Date(y,mo+1,0).toISOString().slice(0,10);
+    return{from:f,to:t,label:now.toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
+  }
+  if(rpPeriod==='custom'){
+    const f=$('rp-from').value,t=$('rp-to').value;
+    if(!f||!t){alert('Please select From and To dates.');return null;}
+    if(f>t){alert('From date must be before To date.');return null;}
+    return{from:f,to:t,label:'Custom: '+fmtShort(f)+' — '+fmtShort(t)};
+  }
+}
+
+function initReport(){
+  const now=new Date();
+  const rpFrom=$('rp-from'), rpTo=$('rp-to');
+  if(rpFrom) rpFrom.valueAsDate=new Date(now.getFullYear(),now.getMonth(),1);
+  if(rpTo)   rpTo.valueAsDate=now;
+  const rpDot=$('rp-dot'), rpTxt=$('rp-txt'), rpMsg=$('rp-msg');
+  if(tasks.length){
+    if(rpDot) rpDot.style.background='#34d399';
+    if(rpTxt) rpTxt.textContent='Connected · Firebase · '+tasks.length+' tasks loaded';
+    if(rpMsg) rpMsg.textContent='Ready — select period and generate report';
+  } else {
+    if(rpMsg) rpMsg.textContent='Loading tasks from Firebase...';
+  }
+}
+
+window.doReport = () => {
+  if(!tasks.length){alert('Tasks not loaded yet. Please wait a moment.');return;}
+  const range=getRange(); if(!range) return;
+
+  const S = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  const rTasks=tasks.filter(t=>t.date>=range.from&&t.date<=range.to);
+
+  set('r-period-str', range.label);
+  set('r-total', rTasks.length);
+  set('r-open',  rTasks.filter(t=>t.status==='Open').length);
+  set('r-prog',  rTasks.filter(t=>t.status==='In Progress').length);
+  set('r-res',   rTasks.filter(t=>['Resolved','Closed'].includes(t.status)).length);
+  set('r-esc',   rTasks.filter(t=>t.status==='Escalated').length);
+  $('r-footer-date').textContent='Printed: '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  $('rp-prev-lbl').textContent=range.label;
+
+  // Category stats
+  const catC={};
+  rTasks.forEach(t=>{const cat=t.category||'Other';catC[cat]=(catC[cat]||0)+1;});
+  const cats=Object.entries(catC).sort((a,b)=>b[1]-a[1]);
+  const maxCat=cats[0]?cats[0][1]:1;
+  $('r-cats').innerHTML=cats.length?cats.map(([cat,n])=>`
+    <div class="rsi"><span>${S(cat)}</span><span style="font-weight:700">${n}</span></div>
+    <div class="rbar"><div class="rfill" style="width:${Math.round(n/maxCat*100)}%;background:var(--ac)"></div></div>
+  `).join(''):'<div class="rempty">No tasks in period</div>';
+
+  // Priority stats
+  const priC={};
+  rTasks.forEach(t=>{const p=t.priority||'Medium';priC[p]=(priC[p]||0)+1;});
+  const priColors={'Critical':'#991b1b','High':'var(--danger)','Medium':'var(--warn)','Low':'var(--ok)'};
+  const maxPri=Math.max(...Object.values(priC),1);
+  $('r-pris').innerHTML=['Critical','High','Medium','Low'].filter(p=>priC[p]).map(p=>`
+    <div class="rsi"><span>${p}</span><span style="font-weight:700;color:${priColors[p]}">${priC[p]}</span></div>
+    <div class="rbar"><div class="rfill" style="width:${Math.round(priC[p]/maxPri*100)}%;background:${priColors[p]}"></div></div>
+  `).join('')||'<div class="rempty">No tasks in period</div>';
+
+  // Attention
+  const att=rTasks.filter(t=>t.status==='Escalated'||(t.status==='Open'&&['Critical','High'].includes(t.priority))).slice(0,5);
+  $('r-att').innerHTML=att.length?att.map(t=>`<div class="rai">
+    <span class="radot" style="background:${t.status==='Escalated'?'var(--danger)':'var(--warn)'}"></span>
+    <div><div style="font-weight:600;font-size:11px">${S(t.task)}</div>
+    <div style="font-size:10px;color:var(--mu)">${t.status} · ${S(t.users||'N/A')}</div></div>
+  </div>`).join(''):'<div class="rempty">No urgent items ✅</div>';
+
+  // Task table
+  $('r-tbody').innerHTML=!rTasks.length
+    ?'<tr><td colspan="10" style="text-align:center;padding:20px;color:var(--mu);font-style:italic">No tasks found for this period.</td></tr>'
+    :rTasks.map((t,i)=>`<tr>
+      <td style="color:var(--mu);font-family:var(--fm);font-size:10px">${i+1}</td>
+      <td style="font-family:var(--fm);font-size:10px;white-space:nowrap;color:var(--ac)">${fmtShort(t.date)}</td>
+      <td class="rtask">${S(t.task)}</td>
+      <td style="font-size:10px;color:var(--mu)">${S(t.category||'—')}</td>
+      <td><span class="rpd ${rpdMap[t.priority]||'rpd-Medium'}"></span>${t.priority||'Medium'}</td>
+      <td style="color:#92400e;font-weight:600;font-size:10px">${S(t.users||'—')}</td>
+      <td class="rdesc">${S(t.desc||'—')}</td>
+      <td class="rdesc">${S(t.resolution||'—')}</td>
+      <td><span class="rbadge ${rbMap[t.status]||'rb-Open'}">${t.status||'Open'}</span></td>
+      <td style="font-size:10px;color:var(--mu)">${S(t.assigned||'—')}</td>
+    </tr>`).join('');
+
+  // Summary boxes
+  const resolved=rTasks.filter(t=>['Resolved','Closed'].includes(t.status));
+  const openProg=rTasks.filter(t=>['Open','In Progress'].includes(t.status));
+  const escalated=rTasks.filter(t=>t.status==='Escalated');
+  const nxtWk=new Date(); nxtWk.setDate(nxtWk.getDate()+7);
+  const followups=tasks.filter(t=>t.followup&&t.followup>=todayStr()&&new Date(t.followup)<=nxtWk&&!['Closed','Resolved'].includes(t.status)).sort((a,b)=>a.followup>b.followup?1:-1).slice(0,5);
+  const si=(t,col)=>`<div class="rsum-item"><span class="rsdot" style="background:${col}"></span><div><div class="rs-tx">${S(t.task)}</div><div class="rs-mt">${S(t.users||'—')} · ${S(t.assigned||'N/A')}</div></div></div>`;
+  const em=m=>`<div class="rempty">${m}</div>`;
+  $('r-sum-res').innerHTML=resolved.length?resolved.slice(0,5).map(t=>si(t,'var(--ok)')).join(''):em('None resolved in this period');
+  $('r-sum-open').innerHTML=openProg.length?openProg.slice(0,5).map(t=>si(t,'var(--warn)')).join(''):em('All resolved ✅');
+  $('r-sum-fu').innerHTML=followups.length?followups.map(t=>`<div class="rsum-item"><span class="rsdot" style="background:var(--ac)"></span><div><div class="rs-tx">${S(t.task)}</div><div class="rs-mt">Due: ${fmtShort(t.followup)} · ${S(t.assigned||'N/A')}</div></div></div>`).join(''):em('No upcoming follow-ups');
+  $('r-sum-esc').innerHTML=escalated.length?escalated.map(t=>si(t,'var(--danger)')).join(''):em('No escalated items ✅');
+
+  // Show report
+  $('rp-preview').classList.add('show');
+  $('rp-print-btn').style.display='flex';
+  $('rp-msg').textContent=rTasks.length+' tasks found — report ready!';
+  setTimeout(()=>$('rp-preview').scrollIntoView({behavior:'smooth'}),100);
+};
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  $('f-date').valueAsDate=new Date();
+  const mtd=document.getElementById('mt-date'); if(mtd) mtd.valueAsDate=new Date();
+  fetchTasks();
+  setInterval(fetchTasks,30000);
+});
+
+// ══════════════════════════════════════════
+// MY TASKS — Personal Daily Task Manager
+// ══════════════════════════════════════════
+const MT_DB = 'https://dixstone-dubai-tasks-default-rtdb.firebaseio.com/mytasks';
+let myTasks = [];
+let mtActiveFilter = 'all';
+
+const mtFmtShort = d => {
+  if(!d) return '—';
+  const [y,m,day] = d.split('-');
+  return parseInt(day)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+y;
+};
+const mtFmtFull = d => {
+  if(!d) return '—';
+  const [y,m,day] = d.split('-');
+  const dw = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const mo = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return dw[new Date(+y,+m-1,+day).getDay()]+', '+parseInt(day)+' '+mo[+m-1]+' '+y;
+};
+const mtEsc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mtToday = () => new Date().toISOString().slice(0,10);
+
+// ── LOAD ──
+async function mtLoad() {
+  try {
+    const res = await fetch(MT_DB+'.json?t='+Date.now());
+    const data = await res.json();
+    myTasks = [];
+    if(data && typeof data==='object') {
+      Object.entries(data).forEach(([k,v])=>{ if(v&&typeof v==='object') myTasks.push({fbKey:k,...v}); });
+    }
+    myTasks.sort((a,b) => (b.id||0)-(a.id||0));
+    mtRender();
+  } catch(e) { console.error('MyTasks load error:', e); }
+}
+
+// ── ADD ──
+window.mtAdd = async () => {
+  const taskInp = $('mt-task');
+  const task = taskInp ? taskInp.value.trim() : '';
+  if(!task) {
+    if(taskInp){ taskInp.focus(); taskInp.style.borderColor='var(--danger)'; setTimeout(()=>taskInp.style.borderColor='',1500); }
+    return;
+  }
+  const dateInp = $('mt-date');
+  const date = (dateInp && dateInp.value) ? dateInp.value : mtToday();
+  try {
+    const res = await fetch(MT_DB+'.json', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ id:Date.now(), task, date, done:false, createdAt:new Date().toISOString() })
+    });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    if(taskInp) taskInp.value = '';
+    if(dateInp) dateInp.valueAsDate = new Date();
+    await mtLoad();
+    toast('✅ Task added!');
+  } catch(e) { toast('❌ '+e.message); }
+};
+
+// ── TOGGLE DONE ──
+window.mtToggle = async (fbKey, currentDone) => {
+  try {
+    await fetch(MT_DB+'/'+fbKey+'.json', {
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ done: !currentDone })
+    });
+    await mtLoad();
+  } catch(e) { toast('❌ '+e.message); }
+};
+
+// ── DELETE ──
+window.mtDelete = async fbKey => {
+  if(!confirm('Delete this task?')) return;
+  try {
+    await fetch(MT_DB+'/'+fbKey+'.json', { method:'DELETE' });
+    await mtLoad();
+  } catch(e) { toast('❌ '+e.message); }
+};
+
+
+// ── INLINE EDIT ──
+window.mtStartEdit = fbKey => {
+  document.querySelectorAll('.mt-edit-row').forEach(r=>r.classList.remove('open'));
+  const row = document.getElementById('mt-edit-'+fbKey);
+  if(row) row.classList.add('open');
+  const inp = document.getElementById('mt-edit-txt-'+fbKey);
+  if(inp) { inp.focus(); inp.select(); }
+};
+
+window.mtCancelEdit = fbKey => {
+  const row = document.getElementById('mt-edit-'+fbKey);
+  if(row) row.classList.remove('open');
+};
+
+window.mtSaveEdit = async fbKey => {
+  const inp  = document.getElementById('mt-edit-txt-'+fbKey);
+  const date = document.getElementById('mt-edit-date-'+fbKey);
+  if(!inp||!inp.value.trim()) return;
+  try {
+    await fetch(MT_DB+'/'+fbKey+'.json', {
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ task: inp.value.trim(), date: (date&&date.value)?date.value:'' })
+    });
+    await mtLoad();
+  } catch(e) { toast('❌ '+e.message); }
+};
+
+// ── FILTER ──
+window.mtFilter = (f, el) => {
+  mtActiveFilter = f;
+  document.querySelectorAll('.mt-fb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  mtRender();
+};
+
+// ── RENDER ──
+function mtRender() {
+  const today = mtToday();
+  const total = myTasks.length;
+  const doneCnt  = myTasks.filter(t=>t.done).length;
+  const pendCnt  = total - doneCnt;
+  const set2 = (id,v) => { const e=document.getElementById(id); if(e) e.textContent=v; };
+  set2('mt-done-cnt', doneCnt);
+  set2('mt-pend-cnt', pendCnt);
+
+  let list = myTasks.filter(t => {
+    if(mtActiveFilter==='done')    return t.done;
+    if(mtActiveFilter==='pending') return !t.done;
+    if(mtActiveFilter==='today')   return t.date===today;
+    return true;
+  });
+
+  const wrap = document.getElementById('mt-list-wrap');
+  if(!wrap) return;
+
+  if(!list.length) {
+    wrap.innerHTML = '<div class="mt-empty">'+
+      (mtActiveFilter==='today'   ? '📅 No tasks for today!' :
+       mtActiveFilter==='done'    ? '✅ No completed tasks yet.' :
+       mtActiveFilter==='pending' ? '🎉 All done!' :
+       '📝 No tasks yet — add one above!')+
+    '</div>';
+    return;
+  }
+
+  const fmtD = d => {
+    if(!d) return '';
+    const [y,m,day]=d.split('-');
+    const dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dayName = dw[new Date(+y,+m-1,+day).getDay()];
+    const isToday = d === mtToday();
+    return (isToday ? '🔴 Today' : dayName)+', '+parseInt(day)+' '+mo[+m-1];
+  };
+
+  wrap.innerHTML = list.map(t => `
+    <div class="mt-item ${t.done?'is-done':''}" id="mt-item-${t.fbKey}">
+      <div class="mt-chk ${t.done?'on':''}" onclick="mtToggle('${t.fbKey}',${t.done})"></div>
+      <div class="mt-txt">${mtEsc(t.task)}</div>
+      ${t.date ? `<div class="mt-dt">${fmtD(t.date)}</div>` : ''}
+      <div class="mt-actions">
+        <button class="mt-btn edit-btn" onclick="mtStartEdit('${t.fbKey}')">✏️ Edit</button>
+        <button class="mt-btn del-btn"  onclick="mtDelete('${t.fbKey}')">🗑</button>
+      </div>
+    </div>
+    <div class="mt-edit-row" id="mt-edit-${t.fbKey}">
+      <input type="text" class="mt-edit-inp" id="mt-edit-txt-${t.fbKey}" value="${mtEsc(t.task)}" placeholder="Edit task...">
+      <input type="date" class="mt-edit-date" id="mt-edit-date-${t.fbKey}" value="${t.date||''}">
+      <button class="mt-save-btn" onclick="mtSaveEdit('${t.fbKey}')">Save</button>
+      <button class="mt-cancel-btn" onclick="mtCancelEdit('${t.fbKey}')">Cancel</button>
+    </div>
+  `).join('');
+}
+// Allow Enter key to add task
+document.addEventListener('DOMContentLoaded', ()=>{
+  const inp = $('mt-task');
+  if(inp) inp.addEventListener('keydown', e=>{ if(e.key==='Enter') mtAdd(); });
+  const inp2 = $('mt-notes');
+  if(inp2) inp2.addEventListener('keydown', e=>{ if(e.key==='Enter') mtAdd(); });
+  const mtd = $('mt-date');
+  if(mtd) mtd.valueAsDate = new Date();
+});
+
+
+// ===================== IT MANAGER MEETING =====================
+const MM_BASE = 'https://dixstone-dubai-tasks-default-rtdb.firebaseio.com/';
+const MM_STATUS = ['Pending','Discussed','In Progress','Done','On Hold'];
+let mmMeetings = [], mmPoints = [], mmSel = null, mmFilter = 'all', mmQ = '', mmEditPt = null, mmEditMeet = null, mmViewMode = 'meet';
+function mmToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function mmFmt(s){if(!s)return '';const p=s.split('-');if(p.length<3)return s;const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return parseInt(p[2],10)+' '+m[parseInt(p[1],10)-1]+' '+p[0];}
+function mmDay(s){if(!s)return '';const d=new Date(s+'T00:00:00');return isNaN(d)?'':['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];}
+function mmCls(s){return String(s||'').replace(/\s/g,'');}
+function mmClose(id){$(id).classList.remove('show');}
+function mmObjToArr(o){return o?Object.keys(o).map(k=>Object.assign({fbKey:k},o[k])).filter(x=>x&&typeof x==='object'):[];}
+async function mmLoad(){
+  try{
+    const [a,b]=await Promise.all([fetch(MM_BASE+'itmeetings.json'),fetch(MM_BASE+'itpoints.json')]);
+    if(!a.ok||!b.ok) throw new Error('HTTP '+(a.ok?b.status:a.status));
+    mmMeetings=mmObjToArr(await a.json()).sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.fbKey>x.fbKey?1:-1));
+    mmPoints=mmObjToArr(await b.json()).sort((x,y)=>(x.createdAt||0)-(y.createdAt||0));
+    $('mm-err').textContent='';
+    if(!mmSel||!mmMeetings.some(m=>m.fbKey===mmSel)) mmSel=mmMeetings.length?mmMeetings[0].fbKey:null;
+  }catch(e){
+    $('mm-err').textContent='Could not load ('+e.message+'). If HTTP 401, add "itmeetings", "itpoints" and "assets" to your Firebase rules.';
+  }
+  mmRender();
+}
+function mmView(v){
+  mmViewMode=v;
+  $('mm-v-meet').classList.toggle('on',v==='meet');$('mm-v-rev').classList.toggle('on',v==='rev');
+  $('mm-meet-view').style.display=v==='meet'?'grid':'none';
+  $('mm-rev-view').style.display=v==='rev'?'block':'none';
+  mmRender();
+}
+function mmStats(id){
+  const pts=mmPoints.filter(p=>p.meetingId===id);
+  const done=pts.filter(p=>p.status==='Done').length;
+  const carried=pts.filter(p=>p.carriedTo).length;
+  return {total:pts.length,done:done,carried:carried,open:pts.length-done-carried};
+}
+function mmRender(){
+  if(mmViewMode==='rev'){mmRenderReview();return;}
+  const L=$('mm-list');
+  if(!mmMeetings.length){L.innerHTML='<div class="mm-empty">No meetings yet.<br>Click “＋ New Meeting”.</div>';$('mm-detail').innerHTML='';return;}
+  L.innerHTML=mmMeetings.map(m=>{
+    const s=mmStats(m.fbKey),pct=s.total?Math.round(s.done/s.total*100):0;
+    return '<div class="mm-mcard'+(m.fbKey===mmSel?' sel':'')+'" onclick="mmSelect(\''+m.fbKey+'\')">'
+      +'<div class="mm-mdate">'+X(mmDay(m.date).slice(0,3))+', '+X(mmFmt(m.date))+'</div>'
+      +'<div class="mm-mttl">'+X(m.title||'Meeting')+'</div>'
+      +'<div class="mm-mmeta"><span>'+s.done+'/'+s.total+' done</span><span class="mm-badge '+(m.concluded?'done':'open')+'">'+(m.concluded?'Concluded':'Open')+'</span></div>'
+      +'<div class="mm-prog"><i style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+  mmRenderDetail();
+}
+function mmSelect(k){mmSel=k;mmFilter='all';mmQ='';mmRender();}
+function mmRenderDetail(){
+  const m=mmMeetings.find(x=>x.fbKey===mmSel);const D=$('mm-detail');
+  if(!m){D.innerHTML='';return;}
+  const all=mmPoints.filter(p=>p.meetingId===m.fbKey);
+  const q=mmQ.toLowerCase();
+  const pts=all.filter(p=>(mmFilter==='all'||p.status===mmFilter)&&(!q||((p.topic||'')+' '+(p.comments||'')).toLowerCase().indexOf(q)>-1));
+  const s=mmStats(m.fbKey);
+  let h='<div class="mm-panel"><div class="mm-phdr"><div><h3>🤝 '+X(m.title||'Meeting')+'</h3><small>'+X(mmDay(m.date))+', '+X(mmFmt(m.date))+' · '+s.done+' done · '+s.open+' open'+(s.carried?' · '+s.carried+' carried forward':'')+'</small></div>'
+   +'<div style="display:flex;gap:6px"><button class="mm-btn gold" onclick="mmOpenEditMeeting()">✏️ Edit</button><button class="mm-btn ghost" onclick="mmDeleteMeeting()">🗑</button></div></div><div class="mm-pbody">'
+   +'<div class="mm-add"><input id="mm-topic" placeholder="Add a topic to discuss with the IT Manager…" onkeydown="if(event.key===\'Enter\')mmAddPoint()"><span class="mm-today">📅 '+X(mmFmt(mmToday()))+'</span><button class="mm-btn" onclick="mmAddPoint()">Add</button></div>'
+   +'<div class="mm-pills">'+['all'].concat(MM_STATUS).map(f=>'<button class="mm-pill'+(mmFilter===f?' on':'')+'" onclick="mmSetFilter(\''+f+'\')">'+(f==='all'?'All ('+all.length+')':f)+'</button>').join('')
+   +'<input class="mm-search" id="mm-q" placeholder="🔍 Search…" value="'+X(mmQ).replace(/"/g,'&quot;')+'" oninput="mmSearch(this.value)"></div>';
+  if(!pts.length){h+='<div class="mm-empty">'+(all.length?'No points match.':'No points yet — add the first topic above.')+'</div>';}
+  else{
+    h+='<div class="mm-scroll"><table class="mm-tbl"><thead><tr><th>#</th><th>Date</th><th>Topic to Discuss</th><th>Manager\'s Comments / Advice</th><th>Status</th><th></th></tr></thead><tbody>';
+    pts.forEach((p,i)=>{
+      h+='<tr><td class="num">'+(i+1)+'</td><td class="dt">'+X(mmFmt(p.date))+'<small>'+X(mmDay(p.date).slice(0,3))+'</small></td>'
+       +'<td><b>'+hi(p.topic,mmQ)+'</b>'+(p.carriedFrom?'<span class="mm-carry">↪ carried from '+X(mmFmt(p.carriedFrom))+'</span>':'')+(p.carriedTo?'<span class="mm-carry">➡ carried to next meeting</span>':'')+'</td>'
+       +'<td>'+(p.comments?'<div class="mm-cmt">'+hi(p.comments,mmQ)+'</div>':'<button class="mm-cmt-add" onclick="mmOpenPoint(\''+p.fbKey+'\')">＋ Add comment</button>')+'</td>'
+       +'<td><select class="mm-st '+mmCls(p.status)+'" onchange="mmQuickStatus(\''+p.fbKey+'\',this.value)">'+MM_STATUS.map(o=>'<option'+(o===p.status?' selected':'')+'>'+o+'</option>').join('')+'</select>'
+       +'<div class="mm-upd">updated '+X(mmFmt(p.statusDate||p.date))+'</div></td>'
+       +'<td><div class="mm-act"><button class="mm-ib" title="Edit" onclick="mmOpenPoint(\''+p.fbKey+'\')">✏️</button><button class="mm-ib" title="Delete" onclick="mmDeletePoint(\''+p.fbKey+'\')">🗑</button></div></td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  h+='<div class="mm-sum"><h4>📝 Meeting Summary / Resolutions</h4><textarea id="mm-summary" placeholder="What was discussed, what was decided, who does what by when…">'+X(m.summary||'')+'</textarea>'
+   +'<div class="mm-mfoot" style="margin-top:10px"><button class="mm-btn ghost" onclick="mmSaveSummary(false)">💾 Save Summary</button><button class="mm-btn '+(m.concluded?'ghost':'ok')+'" onclick="mmSaveSummary(true)">'+(m.concluded?'↩ Re-open Meeting':'✔ Save &amp; Conclude')+'</button></div></div>';
+  h+='</div></div>';
+  D.innerHTML=h;
+}
+function mmSetFilter(f){mmFilter=f;mmRenderDetail();}
+function mmSearch(v){mmQ=v;mmRenderDetail();const e=$('mm-q');if(e){e.focus();e.setSelectionRange(v.length,v.length);}}
+async function mmReq(path,method,body){
+  const r=await fetch(MM_BASE+path+'.json',{method:method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+async function mmAddPoint(){
+  const t=($('mm-topic').value||'').trim();
+  if(!t||!mmSel){toast('Type a topic first');return;}
+  const d=mmToday();
+  try{await mmReq('itpoints','POST',{meetingId:mmSel,topic:t,comments:'',status:'Pending',date:d,statusDate:d,createdAt:Date.now()});toast('✅ Topic added');await mmLoad();const e=$('mm-topic');if(e)e.focus();}
+  catch(e){toast('❌ '+e.message);}
+}
+async function mmQuickStatus(k,v){
+  try{await mmReq('itpoints/'+k,'PATCH',{status:v,statusDate:mmToday()});toast('Status → '+v);await mmLoad();}catch(e){toast('❌ '+e.message);}
+}
+function mmOpenPoint(k){
+  const p=mmPoints.find(x=>x.fbKey===k);if(!p)return;mmEditPt=k;
+  $('mm-pt-topic').value=p.topic||'';$('mm-pt-cmt').value=p.comments||'';
+  $('mm-pt-st').innerHTML=MM_STATUS.map(o=>'<option'+(o===p.status?' selected':'')+'>'+o+'</option>').join('');
+  $('mm-pt-date').value=p.date||'';
+  $('mm-ptov').classList.add('show');
+}
+async function mmSavePoint(){
+  const p=mmPoints.find(x=>x.fbKey===mmEditPt);if(!p)return;
+  const t=$('mm-pt-topic').value.trim();if(!t){toast('Topic is required');return;}
+  const st=$('mm-pt-st').value;
+  const body={topic:t,comments:$('mm-pt-cmt').value.trim(),status:st,date:$('mm-pt-date').value||p.date};
+  if(st!==p.status) body.statusDate=mmToday();
+  try{await mmReq('itpoints/'+mmEditPt,'PATCH',body);mmClose('mm-ptov');toast('✅ Saved');await mmLoad();}catch(e){toast('❌ '+e.message);}
+}
+async function mmDeletePoint(k){
+  if(!confirm('Delete this point?'))return;
+  try{await mmReq('itpoints/'+k,'DELETE');toast('🗑 Deleted');await mmLoad();}catch(e){toast('❌ '+e.message);}
+}
+async function mmSaveSummary(toggle){
+  const m=mmMeetings.find(x=>x.fbKey===mmSel);if(!m)return;
+  const body={summary:$('mm-summary').value.trim()};
+  if(toggle) body.concluded=!m.concluded;
+  try{await mmReq('itmeetings/'+m.fbKey,'PATCH',body);toast(toggle?(body.concluded?'✔ Meeting concluded':'Meeting re-opened'):'💾 Summary saved');await mmLoad();}catch(e){toast('❌ '+e.message);}
+}
+function mmOpenNew(){
+  mmEditMeet=null;$('mm-newttl').textContent='🤝 New Meeting';
+  $('mm-nd').value=mmToday();$('mm-nt').value='';$('mm-nt').placeholder='Weekly meeting';
+  $('mm-carrywrap').style.display=mmMeetings.length?'flex':'none';$('mm-nc').checked=true;
+  $('mm-newov').classList.add('show');
+}
+function mmOpenEditMeeting(){
+  const m=mmMeetings.find(x=>x.fbKey===mmSel);if(!m)return;
+  mmEditMeet=m.fbKey;$('mm-newttl').textContent='✏️ Edit Meeting';
+  $('mm-nd').value=m.date||'';$('mm-nt').value=m.title||'';$('mm-carrywrap').style.display='none';
+  $('mm-newov').classList.add('show');
+}
+async function mmSaveMeeting(){
+  const d=$('mm-nd').value||mmToday();const t=$('mm-nt').value.trim()||'Weekly meeting';
+  try{
+    if(mmEditMeet){await mmReq('itmeetings/'+mmEditMeet,'PATCH',{date:d,title:t});}
+    else{
+      const prev=mmMeetings.slice();const carry=$('mm-nc').checked&&prev.length;
+      const r=await mmReq('itmeetings','POST',{date:d,title:t,summary:'',concluded:false,createdAt:Date.now()});
+      mmSel=r.name;
+      if(carry){
+        const pend=mmPoints.filter(p=>p.status!=='Done'&&!p.carriedTo);
+        for(const p of pend){
+          const om=prev.find(x=>x.fbKey===p.meetingId);
+          await mmReq('itpoints','POST',{meetingId:r.name,topic:p.topic,comments:p.comments||'',status:p.status,date:p.date,statusDate:p.statusDate||p.date,carriedFrom:om?om.date:p.date,createdAt:Date.now()});
+          await mmReq('itpoints/'+p.fbKey,'PATCH',{carriedTo:r.name});
+        }
+      }
+    }
+    mmClose('mm-newov');toast('✅ Saved');await mmLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+async function mmDeleteMeeting(){
+  const m=mmMeetings.find(x=>x.fbKey===mmSel);if(!m)return;
+  if(!confirm('Delete this meeting and all its points?'))return;
+  try{
+    for(const p of mmPoints.filter(p=>p.meetingId===m.fbKey)) await mmReq('itpoints/'+p.fbKey,'DELETE');
+    await mmReq('itmeetings/'+m.fbKey,'DELETE');mmSel=null;toast('🗑 Meeting deleted');await mmLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+function mmRenderReview(){
+  const R=$('mm-rev-view');
+  if(!mmMeetings.length){R.innerHTML='<div class="mm-empty">No meetings to review yet.</div>';return;}
+  const openPts=mmPoints.filter(p=>p.status!=='Done'&&!p.carriedTo);
+  const tot=mmPoints.length,dn=mmPoints.filter(p=>p.status==='Done').length;
+  let h='<div class="mm-kpis"><div class="mm-kpi"><b>'+mmMeetings.length+'</b><span>Meetings</span></div><div class="mm-kpi"><b>'+tot+'</b><span>Points</span></div><div class="mm-kpi"><b>'+dn+'</b><span>Done</span></div><div class="mm-kpi"><b>'+openPts.length+'</b><span>Still open</span></div></div>';
+  if(openPts.length){
+    h+='<div class="mm-rv"><div class="mm-rv-h"><b>⚠ Still Open (all meetings)</b></div><div class="mm-rv-b">'+openPts.map(p=>{const m=mmMeetings.find(x=>x.fbKey===p.meetingId);
+      return '<div class="mm-rv-pt"><span class="mm-st '+mmCls(p.status)+'">'+X(p.status)+'</span><div><b>'+X(p.topic)+'</b>'+(p.comments?'<div class="mm-cmt" style="color:var(--mu)">💬 '+X(p.comments)+'</div>':'')+'<div class="mm-upd">'+X(m?mmFmt(m.date):'')+'</div></div></div>';}).join('')+'</div></div>';
+  }
+  mmMeetings.forEach(m=>{
+    const pts=mmPoints.filter(p=>p.meetingId===m.fbKey),s=mmStats(m.fbKey);
+    h+='<div class="mm-rv"><div class="mm-rv-h"><div><b>'+X(m.title||'Meeting')+'</b> <span class="mm-mdate">'+X(mmDay(m.date))+', '+X(mmFmt(m.date))+'</span></div><div><span class="mm-badge '+(m.concluded?'done':'open')+'">'+(m.concluded?'Concluded':'Open')+'</span> <span class="mm-mdate">'+s.done+'/'+s.total+' done</span></div></div><div class="mm-rv-b">'
+     +(m.summary?'<div class="mm-rv-sum"><b>Summary / Resolution</b><br>'+X(m.summary)+'</div>':'<div class="mm-upd" style="margin-bottom:8px">No summary written.</div>')
+     +(pts.length?pts.map(p=>'<div class="mm-rv-pt"><span class="mm-st '+mmCls(p.status)+'">'+X(p.status)+'</span><div><b>'+X(p.topic)+'</b>'+(p.carriedTo?' <span class="mm-carry" style="display:inline">➡ carried forward</span>':'')+(p.comments?'<div class="mm-cmt" style="color:var(--mu)">💬 '+X(p.comments)+'</div>':'')+'</div></div>').join(''):'<div class="mm-upd">No points.</div>')
+     +'</div></div>';
+  });
+  R.innerHTML=h;
+}
+
+// ===================== ASSET TRACKER =====================
+const AST_TYPES = ['Laptop','Old Laptop','Mouse','Headphone','Charger / Adapter','Desktop','Workstation','Monitor','Keyboard','Webcam','Docking Station','Cable','Phone','Printer','Other'];
+let ntRecs = [], usrRecs = [], infItems = [], dsSites = [], dsDesks = [], dsRepairs = [], astItems = [], astStock = [], astF = 'all', astT = 'all', astEdit = null, astV = 'list', astSign = 1;
+function astType(t){astT=(astT===t)?'all':t;astRender();}
+async function astLoad(){
+  try{
+    const r=await fetch(MM_BASE+'assets.json');if(!r.ok)throw new Error('HTTP '+r.status);
+    const all=mmObjToArr(await r.json());
+    ntRecs=all.filter(a=>a.kind==='note').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    usrRecs=all.filter(a=>a.kind==='user');
+    infItems=all.filter(a=>a.kind==='infra').sort((a,b)=>(a.type||'').localeCompare(b.type||'')||(a.name||'').localeCompare(b.name||''));
+    dsSites=all.filter(a=>a.kind==='site').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    dsDesks=all.filter(a=>a.kind==='desk').sort((a,b)=>(a.siteCode||'').localeCompare(b.siteCode||'')||((a.no||0)-(b.no||0)));
+    dsRepairs=all.filter(a=>a.kind==='repair').sort((a,b)=>(b.dateReported||'').localeCompare(a.dateReported||'')||((b.createdAt||0)-(a.createdAt||0)));
+    astStock=all.filter(a=>a.kind==='stock').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||((b.createdAt||0)-(a.createdAt||0)));
+    astItems=all.filter(a=>!a.kind).sort((a,b)=>(b.dateGiven||'').localeCompare(a.dateGiven||'')||((b.createdAt||0)-(a.createdAt||0)));
+    $('ast-err').textContent='';
+  }catch(e){$('ast-err').textContent='Could not load assets ('+e.message+'). If HTTP 401, add an "assets" path to your Firebase rules.';}
+  $('ds-err').textContent=$('ast-err').textContent;astRender();dsRender();infRender();$('inf-err').textContent=$('ast-err').textContent;usrRender();ovRender();ntRender();$('nt-err').textContent=$('ast-err').textContent;
+}
+function astFilter(f){astF=f;document.querySelectorAll('#panel-assets .mm-pill').forEach(b=>b.classList.toggle('on',b.dataset.f===f));astRender();}
+function astRender(){
+  const q=($('ast-q').value||'').trim().toLowerCase();
+  const out=astItems.filter(a=>!a.dateReturned).length, ret=astItems.length-out;
+  $('ast-kpis').innerHTML='<div class="mm-kpi"><b>'+astItems.length+'</b><span>Total records</span></div><div class="mm-kpi"><b>'+out+'</b><span>With users</span></div><div class="mm-kpi"><b>'+ret+'</b><span>Returned</span></div>';
+  const tc={};astItems.forEach(a=>{const t=a.type||'Other';(tc[t]=tc[t]||{n:0,o:0,s:0});tc[t].n++;if(!a.dateReturned)tc[t].o++;});
+  const phys={};astItems.forEach(a=>{const t=a.type||'Other';const id=(a.serial||a.tag||'').trim().toLowerCase();(phys[t]=phys[t]||{})[id?t+'|'+id:a.fbKey]=1;});
+  Object.keys(tc).forEach(t=>{tc[t].p=Object.keys(phys[t]||{}).length;});
+  astStock.forEach(a=>{const t=a.type||'Other';(tc[t]=tc[t]||{n:0,o:0,s:0,p:0});tc[t].s+=(+a.qty||0);});
+  AST_TYPES.forEach(t=>{if(!tc[t])tc[t]={n:0,o:0,s:0,p:0};});
+  const ix=t=>{const i=AST_TYPES.indexOf(t);return i<0?999:i;};
+  const tk=Object.keys(tc).sort((a,b)=>(ix(a)-ix(b))||a.localeCompare(b));
+  if(astT!=='all'&&!tc[astT])astT='all';
+  $('ast-types').innerHTML=tk.map(t=>'<button class="ast-t'+(astT===t?' on':'')+((tc[t].n||tc[t].s)?'':' zero')+'" data-t="'+X(t)+'" onclick="astType(this.dataset.t)"><span>'+X(t)+'</span><b>'+Math.max(tc[t].s,tc[t].p||0)+'</b><small>with users '+tc[t].o+' · in stock '+(Math.max(tc[t].s,tc[t].p||0,tc[t].o)-tc[t].o)+'</small></button>').join('');
+  const rows=astItems.filter(a=>{
+    if(astT!=='all'&&(a.type||'Other')!==astT)return false;
+    const st=a.dateReturned?'Returned':'Assigned';
+    if(astF!=='all'&&st!==astF)return false;
+    if(!q)return true;
+    return [a.type,a.model,a.serial,a.tag,a.user,a.dept,a.notes,a.condition].join(' ').toLowerCase().indexOf(q)>-1;
+  });
+  let h='<thead><tr><th>#</th><th>Asset</th><th>Serial / Tag</th><th>User</th><th>Condition</th><th>Given</th><th>Returned</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="9" class="mm-empty">'+(astItems.length?'No assets match.':'No assets yet — click “＋ New Asset”.')+'</td></tr>';
+  rows.forEach((a,i)=>{
+    const st=a.dateReturned?'Returned':'Assigned';
+    h+='<tr><td class="num">'+(i+1)+'</td>'
+     +'<td><b>'+hi(a.type,q)+'</b><div style="color:var(--mu);font-size:12px">'+hi(a.model,q)+'</div>'+((a.serial&&dsOpenIssues().some(r=>r.serial&&r.serial.toLowerCase()===a.serial.toLowerCase()))?'<div class="ds-bad" style="font-size:11px">⚠ damaged / in repair</div>':'')+(a.notes?'<div class="mm-upd">'+hi(a.notes,q)+'</div>':'')+'</td>'
+     +'<td class="dt">'+hi(a.serial,q)+'<small>'+hi(a.tag,q)+'</small></td>'
+     +'<td><b>'+hi(a.user,q)+'</b><div style="color:var(--mu);font-size:12px">'+hi(a.dept,q)+'</div></td>'
+     +'<td>'+X(a.condition||'')+'</td>'
+     +'<td class="dt">'+X(mmFmt(a.dateGiven))+'<small>'+X(mmDay(a.dateGiven).slice(0,3))+'</small></td>'
+     +'<td class="dt">'+(a.dateReturned?X(mmFmt(a.dateReturned))+'<small>'+X(mmDay(a.dateReturned).slice(0,3))+(a.returnCondition?' · '+X(a.returnCondition):'')+'</small>'+(a.returnNote?'<small style="white-space:normal">'+X(a.returnNote)+'</small>':''):'—')+'</td>'
+     +'<td><span class="mm-st '+st+'" style="display:inline-block">'+st+'</span></td>'
+     +'<td><div class="mm-act">'+(a.dateReturned?'':'<button class="mm-ib" title="Mark returned today" onclick="astRetOpen(\''+a.fbKey+'\')">↩</button>')+'<button class="mm-ib" title="Asset history" onclick="astHist(\''+a.fbKey+'\')">📜</button><button class="mm-ib" title="Report damaged / repair" onclick="dsRepOpen(null,null,\''+a.fbKey+'\')">🔧</button><button class="mm-ib" title="Edit" onclick="astOpen(\''+a.fbKey+'\')">✏️</button><button class="mm-ib" title="Delete" onclick="astDelete(\''+a.fbKey+'\')">🗑</button></div></td></tr>';
+  });
+  $('ast-tbl').innerHTML=h+'</tbody>';
+  astRenderViews(q);
+}
+
+function astView(v){
+  astV=v;
+  ['list','date','stock','rep','hist'].forEach(k=>{$('ast-v-'+k).classList.toggle('on',k===v);});
+  $('ast-listview').style.display=v==='list'?'block':'none';
+  $('ast-dateview').style.display=v==='date'?'block':'none';
+  $('ast-stockview').style.display=v==='stock'?'block':'none';
+  $('ast-repview').style.display=v==='rep'?'block':'none';
+  $('ast-histview').style.display=v==='hist'?'block':'none';
+  astRender();
+}
+function astRenderViews(q){
+  if(astV==='hist'){astRenderHistory(q);return;}
+  if(astV==='rep'){dsRepTo('ast-rpills','ast-rtbl',astT==='all'?'':astT);return;}
+  if(astV==='date'){
+    const days={};
+    const hit=a=>astT==='all'||(a.type||'Other')===astT;
+    const dd=k=>(days[k]=days[k]||{g:[],r:[],s:[]});
+    astItems.filter(hit).forEach(a=>{if(a.dateGiven)dd(a.dateGiven).g.push(a);if(a.dateReturned)dd(a.dateReturned).r.push(a);});
+    astStock.filter(hit).forEach(a=>{if(a.date)dd(a.date).s.push(a);});
+    const ks=Object.keys(days).sort().reverse();
+    if(!ks.length){$('ast-dateview').innerHTML='<div class="mm-panel"><div class="mm-empty">Nothing recorded yet.</div></div>';return;}
+    $('ast-dateview').innerHTML=ks.map(k=>{const d=days[k];
+      return '<div class="mm-rv"><div class="mm-rv-h"><div><b>'+X(mmDay(k))+', '+X(mmFmt(k))+'</b></div><div class="mm-mdate">'+d.g.length+' given · '+d.r.length+' returned · stock '+d.s.reduce((t,x)=>t+(+x.qty||0),0)+'</div></div><div class="mm-rv-b">'
+       +d.s.map(a=>'<div class="mm-rv-pt"><span class="mm-st '+((+a.qty)>0?'Done':'OnHold')+'">'+((+a.qty)>0?'+':'')+X(a.qty)+' stock</span><div><b>'+X(a.type)+'</b> '+X(a.model||'')+(a.note?'<div class="mm-upd">'+X(a.note)+'</div>':'')+'</div></div>').join('')
+       +d.g.map(a=>'<div class="mm-rv-pt"><span class="mm-st Assigned">Given</span><div><b>'+X(a.type)+'</b> '+X(a.model||'')+' → <b>'+X(a.user||'')+'</b> <span style="color:var(--mu)">'+X(a.dept||'')+'</span>'+(a.serial?'<div class="mm-upd">SN '+X(a.serial)+(a.tag?' · '+X(a.tag):'')+'</div>':'')+'</div></div>').join('')
+       +d.r.map(a=>'<div class="mm-rv-pt"><span class="mm-st Returned">Returned</span><div><b>'+X(a.type)+'</b> '+X(a.model||'')+' ← <b>'+X(a.user||'')+'</b></div></div>').join('')
+       +'</div></div>';}).join('');
+  }
+  if(astV==='stock'){
+    const rows=astStock.filter(a=>astT==='all'||(a.type||'Other')===astT);
+    let h='<thead><tr><th>Date</th><th>Type</th><th>Brand / Model</th><th>Qty</th><th>Note</th><th></th></tr></thead><tbody>';
+    if(!rows.length)h+='<tr><td colspan="6" class="mm-empty">No stock entries yet — use “＋ Add Stock”.</td></tr>';
+    rows.forEach(a=>{h+='<tr><td class="dt">'+X(mmFmt(a.date))+'<small>'+X(mmDay(a.date).slice(0,3))+'</small></td><td><b>'+X(a.type)+'</b></td><td>'+X(a.model||'')+'</td><td><span class="mm-st '+((+a.qty)>0?'Done':'OnHold')+'" style="display:inline-block">'+((+a.qty)>0?'+':'')+X(a.qty)+'</span></td><td>'+X(a.note||'')+'</td><td><div class="mm-act"><button class="mm-ib" title="Delete" onclick="astDelete(\''+a.fbKey+'\')">🗑</button></div></td></tr>';});
+    $('ast-stbl').innerHTML=h+'</tbody>';
+  }
+}
+function astStockOpen(sign){
+  astSign=sign;
+  $('ast-sttl').textContent=sign>0?'📦 Add Stock':'📦 Remove Stock';
+  $('ast-snotel').textContent=sign>0?'Note (supplier, PO, etc.)':'Reason (damaged, scrapped, lost…)';
+  const t=astT!=='all'?astT:'Laptop';
+  $('ast-stype').innerHTML=AST_TYPES.map(o=>'<option'+(o===t?' selected':'')+'>'+o+'</option>').join('');
+  $('ast-snew').value='';$('ast-smodel').value='';$('ast-sqty').value=1;$('ast-sdate').value=mmToday();$('ast-snote').value='';
+  $('ast-sov').classList.add('show');
+}
+async function astStockSave(){
+  const type=($('ast-snew').value.trim())||$('ast-stype').value;
+  const q=parseInt($('ast-sqty').value,10);
+  if(!q||q<1){toast('Enter a quantity');return;}
+  const body={kind:'stock',type:type,status:'Stock',model:$('ast-smodel').value.trim(),qty:q*astSign,date:$('ast-sdate').value||mmToday(),note:$('ast-snote').value.trim(),createdAt:Date.now()};
+  try{await mmReq('assets','POST',body);mmClose('ast-sov');toast(astSign>0?'✅ Stock added':'✅ Stock removed');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+
+let astPrevN = 0;
+function astPrevRow(){
+  const t=astT!=='all'?astT:'Laptop';
+  const d=document.createElement('div');d.className='ast-prow';
+  d.innerHTML='<select class="pr-t">'+AST_TYPES.map(o=>'<option'+(o===t?' selected':'')+'>'+o+'</option>').join('')+'</select><input class="pr-m" placeholder="optional"><input class="pr-s" placeholder="serial"><input class="pr-g" placeholder="tag"><select class="pr-c"><option>Used</option><option>New</option><option>Refurbished</option></select><button class="mm-ib" title="Remove row" onclick="astPrevDel(this)">✕</button>';
+  $('ast-prows').appendChild(d);
+}
+function astPrevDel(btn){const rows=$('ast-prows');if(rows.children.length>1)btn.parentNode.remove();else toast('At least one item');}
+function astPrevOpen(){
+  astPrevN=0;$('ast-pcount').textContent='';
+  ['ast-pu','ast-pl','ast-pd'].forEach(i=>$(i).value='');
+  $('ast-prows').innerHTML='';astPrevRow();astPrevRow();
+  $('ast-pov').classList.add('show');$('ast-pu').focus();
+}
+async function astPrevSave(another){
+  const user=$('ast-pu').value.trim();
+  if(!user){toast('Enter the user name');return;}
+  const rows=[].slice.call($('ast-prows').children).map(r=>({
+    type:r.querySelector('.pr-t').value,model:r.querySelector('.pr-m').value.trim(),serial:r.querySelector('.pr-s').value.trim(),tag:r.querySelector('.pr-g').value.trim(),condition:r.querySelector('.pr-c').value
+  }));
+  const todo=rows.filter(r=>r.model||r.serial||r.tag);
+  if(!todo.length){toast('Fill at least one item (model, serial or tag)');return;}
+  try{
+    for(const r of todo){
+      await mmReq('assets','POST',{type:r.type,condition:r.condition,model:r.model,serial:r.serial,tag:r.tag,user:user,dept:$('ast-pl').value.trim(),dateGiven:$('ast-pd').value,dateReturned:'',notes:'Previously given',status:'Assigned',createdAt:Date.now()});
+      astPrevN++;
+    }
+    toast('✅ '+todo.length+' item'+(todo.length>1?'s':'')+' saved for '+user);
+    await astLoad();
+    if(another){
+      ['ast-pu','ast-pl','ast-pd'].forEach(i=>$(i).value='');
+      $('ast-prows').innerHTML='';astPrevRow();astPrevRow();
+      $('ast-pcount').textContent='✔ '+astPrevN+' saved so far — enter the next user';
+      $('ast-pu').focus();
+    }else mmClose('ast-pov');
+  }catch(e){toast('❌ '+e.message);}
+}
+
+// ----- Asset history (per physical item)
+function astHist(k){
+  const a=astItems.find(x=>x.fbKey===k);if(!a)return;
+  $('ast-q').value=a.serial||a.tag||a.user||'';
+  astFilter('all');astT='all';astView('hist');
+}
+function astRenderHistory(q){
+  q=(q||'').toLowerCase();
+  const groups={};
+  astItems.forEach(a=>{
+    const id=(a.serial||a.tag||'').trim().toLowerCase();
+    const key=id?((a.type||'')+'|'+id):a.fbKey;
+    (groups[key]=groups[key]||{recs:[],type:a.type,key:key}).recs.push(a);
+  });
+  const reps=dsRepairs;
+  let list=Object.keys(groups).map(k=>{
+    const g=groups[k];
+    g.recs.sort((x,y)=>(x.dateGiven||'').localeCompare(y.dateGiven||'')||((x.createdAt||0)-(y.createdAt||0)));
+    const last=g.recs[g.recs.length-1];
+    g.model=(g.recs.slice().reverse().find(r=>r.model)||{}).model||'';
+    g.serial=(g.recs.find(r=>r.serial)||{}).serial||'';g.tag=(g.recs.find(r=>r.tag)||{}).tag||'';
+    g.last=last;g.open=g.recs.some(r=>!r.dateReturned);
+    g.repairs=reps.filter(r=>g.serial&&r.serial&&r.serial.toLowerCase()===g.serial.toLowerCase());
+    g.ev=[];
+    g.recs.forEach(r=>{
+      if(r.dateGiven)g.ev.push({d:r.dateGiven,i:'➡',t:'Given to <b>'+X(r.user||'—')+'</b>'+(r.dept?' ('+X(r.dept)+')':'')+(r.condition?' · '+X(r.condition):'')});
+      else g.ev.push({d:'',i:'➡',t:'Given to <b>'+X(r.user||'—')+'</b>'+(r.dept?' ('+X(r.dept)+')':'')+' <span style="color:var(--mu)">(date unknown)</span>'});
+      if(r.dateReturned)g.ev.push({d:r.dateReturned,i:'↩',t:'Returned by <b>'+X(r.user||'—')+'</b>'+(r.returnCondition?' · '+X(r.returnCondition):'')+(r.returnNote?' — '+X(r.returnNote):'')});
+    });
+    g.repairs.forEach(r=>{g.ev.push({d:r.dateReported||'',i:'🔧',t:'Issue: '+X(r.issue||'')+' <span class="mm-st '+mmCls(r.status)+'" style="display:inline-block">'+X(r.status)+'</span>'+(r.dateUpdated&&r.dateUpdated!==r.dateReported?' <span style="color:var(--mu)">updated '+X(mmFmt(r.dateUpdated))+'</span>':'')});});
+    g.ev.sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+    g.text=[g.type,g.model,g.serial,g.tag].concat(g.recs.map(r=>[r.user,r.dept,r.notes].join(' '))).join(' ').toLowerCase();
+    g.sort=g.ev.reduce((m,e)=>e.d>m?e.d:m,'');
+    return g;
+  });
+  if(q)list=list.filter(g=>g.text.indexOf(q)>-1);
+  list.sort((a,b)=>(b.sort||'').localeCompare(a.sort||''));
+  const bar='<div style="font-size:12px;color:var(--mu);margin-bottom:10px">Each card is one physical item (matched by serial or tag). Use the search box above to find a serial, tag, model or user name. '+list.length+' item'+(list.length===1?'':'s')+'.</div>';
+  if(!list.length){$('ast-histview').innerHTML=bar+'<div class="mm-panel"><div class="mm-empty">No items found.</div></div>';return;}
+  $('ast-histview').innerHTML=bar+list.map(g=>{
+    const dmg=g.repairs.some(r=>r.status==='Damaged'||r.status==='Under repair');
+    const cur=g.open?'With <b>'+X((g.recs.filter(r=>!r.dateReturned).pop()||{}).user||'')+'</b>':'Returned / in store';
+    return '<div class="mm-rv"><div class="mm-rv-h"><div><b>'+X(g.type||'')+'</b> '+X(g.model)+' <span class="mm-mdate">'+(g.serial?'SN '+X(g.serial):'')+(g.tag?' · '+X(g.tag):'')+'</span></div>'
+     +'<div><span class="mm-st '+(g.open?'Assigned':'Returned')+'" style="display:inline-block">'+cur+'</span>'+(dmg?' <span class="mm-st Damaged" style="display:inline-block">⚠ issue open</span>':'')+'</div></div><div class="mm-rv-b">'
+     +g.ev.map(e=>'<div class="mm-rv-pt"><span style="min-width:96px;font-family:var(--fm);font-size:11px;color:var(--mu)">'+(e.d?X(mmFmt(e.d)):'—')+'</span><span>'+e.i+'</span><div>'+e.t+'</div></div>').join('')+'</div></div>';
+  }).join('');
+}
+function astOpen(k){
+  astEdit=k||null;const a=k?astItems.find(x=>x.fbKey===k):null;
+  $('ast-mttl').textContent=a?'✏️ Edit Asset':'💻 New Asset';
+  const t=a?a.type:'Laptop';
+  $('ast-type').innerHTML=AST_TYPES.map(o=>'<option'+(o===t?' selected':'')+'>'+o+'</option>').join('');
+  if(a&&AST_TYPES.indexOf(t)<0)$('ast-type').innerHTML+='<option selected>'+X(t)+'</option>';
+  $('ast-cond').value=a?(a.condition||'New'):'New';
+  $('ast-model').value=a?a.model||'':'';$('ast-serial').value=a?a.serial||'':'';$('ast-tag').value=a?a.tag||'':'';
+  $('ast-user').value=a?a.user||'':'';$('ast-dept').value=a?a.dept||'':'';
+  $('ast-given').value=a?a.dateGiven||'':mmToday();$('ast-ret').value=a?a.dateReturned||'':'';$('ast-notes').value=a?a.notes||'':'';
+  $('ast-ov').classList.add('show');
+}
+async function astSave(){
+  const body={type:$('ast-type').value,condition:$('ast-cond').value,model:$('ast-model').value.trim(),serial:$('ast-serial').value.trim(),tag:$('ast-tag').value.trim(),
+    user:$('ast-user').value.trim(),dept:$('ast-dept').value.trim(),dateGiven:$('ast-given').value,dateReturned:$('ast-ret').value,notes:$('ast-notes').value.trim()};
+  body.status=body.dateReturned?'Returned':'Assigned';
+  if(!body.user&&!body.model){toast('Enter at least the user or model');return;}
+  try{
+    if(astEdit)await mmReq('assets/'+astEdit,'PATCH',body);
+    else{body.createdAt=Date.now();await mmReq('assets','POST',body);}
+    mmClose('ast-ov');toast('✅ Asset saved');await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+let astRetKey=null;
+function astRetOpen(k){
+  const a=astItems.find(x=>x.fbKey===k);if(!a)return;astRetKey=k;
+  $('ast-rinfo').innerHTML='<b>'+X(a.type)+'</b> '+X(a.model||'')+(a.serial?' · SN '+X(a.serial):'')+(a.tag?' · '+X(a.tag):'')+'<br><span style="color:var(--mu)">'+X(a.user||'')+' · '+X(a.dept||'')+'</span>';
+  $('ast-rdate').value=mmToday();$('ast-rcond').value='Good';$('ast-rnote').value='';
+  $('ast-rov').classList.add('show');
+}
+async function astRetSave(){
+  try{
+    await mmReq('assets/'+astRetKey,'PATCH',{dateReturned:$('ast-rdate').value||mmToday(),status:'Returned',returnCondition:$('ast-rcond').value,returnNote:$('ast-rnote').value.trim()});
+    mmClose('ast-rov');toast('↩ Return recorded');await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+async function astReturn(k){
+  try{await mmReq('assets/'+k,'PATCH',{dateReturned:mmToday(),status:'Returned'});toast('↩ Marked returned');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+async function astDelete(k){
+  if(!confirm('Delete this asset record?'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Deleted');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+function astExport(){
+  if(typeof XLSX==='undefined'){toast('Excel library not loaded');return;}
+  const rows=astItems.map(a=>({Type:a.type,'Brand / Model':a.model,Serial:a.serial,'Asset Tag':a.tag,User:a.user,'Dept / Site':a.dept,Condition:a.condition,'Date Given':a.dateGiven,'Date Returned':a.dateReturned||'','Return Condition':a.returnCondition||'','Return Note':a.returnNote||'',Status:a.dateReturned?'Returned':'Assigned',Notes:a.notes||''}));
+  const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Assets');XLSX.writeFile(wb,'Dixstone_Assets_'+mmToday()+'.xlsx');
+}
+
+
+// ===================== DAILY BACKUP =====================
+function bkLS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function bkToggle(){bkLS('dxAutoBackup',$('bk-auto').checked?'on':'off');toast($('bk-auto').checked?'Auto daily backup ON':'Auto daily backup OFF');}
+async function bkRun(auto){
+  try{
+    const names=['tasks','mytasks','itmeetings','itpoints','assets'];
+    const res=await Promise.all(names.map(n=>fetch(MM_BASE+n+'.json').then(r=>{if(!r.ok)throw new Error(n+' HTTP '+r.status);return r.json();})));
+    const data={};names.forEach((n,i)=>{data[n]=mmObjToArr(res[i]);});
+    const allA=data.assets;
+    data.assets=allA.filter(a=>!a.kind);data.stock=allA.filter(a=>a.kind==='stock');data.sites=allA.filter(a=>a.kind==='site');data.desks=allA.filter(a=>a.kind==='desk');data.repairs=allA.filter(a=>a.kind==='repair');data.infra=allA.filter(a=>a.kind==='infra');data.users=allA.filter(a=>a.kind==='user');data.notes=allA.filter(a=>a.kind==='note');
+    const day=mmToday();
+    if(typeof XLSX!=='undefined'){
+      const wb=XLSX.utils.book_new();
+      const sheetName={tasks:'IT Tasks',mytasks:'My Tasks',itmeetings:'Meetings',itpoints:'Meeting Points',assets:'Assets',infra:'Server & Store',users:'Users',notes:'Change Notes',stock:'Stock Log',sites:'Sites',desks:'Desks',repairs:'Damaged & Repair'};
+      Object.keys(data).forEach(n=>{const rows=data[n];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{}]),sheetName[n]);});
+      XLSX.writeFile(wb,'Dixstone_Backup_'+day+'.xlsx');
+    }else{
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Dixstone_Backup_'+day+'.json';document.body.appendChild(a);a.click();a.remove();
+    }
+    bkLS('dxLastBackup',day);$('bk-last').textContent='Last: '+mmFmt(day);
+    toast((auto?'Auto backup downloaded':'Backup downloaded')+' ✔');
+  }catch(e){toast('❌ Backup failed: '+e.message);}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const on=bkLS('dxAutoBackup')!=='off';$('bk-auto').checked=on;
+  const last=bkLS('dxLastBackup');if(last)$('bk-last').textContent='Last: '+mmFmt(last);
+  if(on&&last!==mmToday()) setTimeout(()=>bkRun(true),5000);
+});
+
+
+// ===================== DESK SETUP =====================
+let dsV='desks', dsSite='all', dsRF='all', dsEditRepair=null, dsEditSiteKey=null;
+const DS_PRESETS_NONE='';
+function dsA(v){return X(v).replace(/"/g,'&quot;');}
+function dsPad(n){return String(n).padStart(2,'0');}
+function dsView(v){
+  dsV=v;
+  ['desks','sum','rep'].forEach(k=>{$('ds-v-'+k).classList.toggle('on',k===v);$('ds-'+k+'-view').style.display=k===v?'block':'none';});
+  dsRender();
+}
+function dsOpenIssues(){return dsRepairs.filter(r=>r.status==='Damaged'||r.status==='Under repair');}
+function dsRender(){
+  if(!$('ds-kpis'))return;
+  const occ=dsDesks.filter(d=>d.status==='Occupied').length,av=dsDesks.filter(d=>d.status==='Available').length,un=dsDesks.filter(d=>d.status==='Unavailable').length;
+  $('ds-kpis').innerHTML='<div class="mm-kpi"><b>'+dsSites.length+'</b><span>Sites</span></div><div class="mm-kpi"><b>'+dsDesks.length+'</b><span>Total desks</span></div><div class="mm-kpi"><b>'+occ+'</b><span>Occupied</span></div><div class="mm-kpi"><b>'+av+'</b><span>Available</span></div><div class="mm-kpi"><b>'+un+'</b><span>Unavailable</span></div><div class="mm-kpi"><b'+(dsOpenIssues().length?' style="color:var(--danger)"':'')+'>'+dsOpenIssues().length+'</b><span>Damaged / repairing</span></div>';
+  $('ds-edit-site-btn').style.display=(dsV==='desks'&&dsSite!=='all')?'inline-block':'none';
+  $('ds-del-site-btn').style.display=(dsV==='desks'&&dsSite!=='all')?'inline-block':'none';
+  if(dsV==='desks'){dsRenderPills();dsRenderDesks();}
+  else if(dsV==='sum')dsRenderSummary();
+  else dsRenderRepairs();
+}
+function dsRenderPills(){
+  if(dsSite!=='all'&&!dsSites.some(s=>s.fbKey===dsSite))dsSite='all';
+  $('ds-sitepills').innerHTML='<button class="mm-pill'+(dsSite==='all'?' on':'')+'" onclick="dsPickSite(\'all\')">All ('+dsDesks.length+')</button>'
+   +dsSites.map(s=>'<button class="mm-pill'+(dsSite===s.fbKey?' on':'')+'" onclick="dsPickSite(\''+s.fbKey+'\')">'+X(s.code)+' · '+X(s.name)+' ('+dsDesks.filter(d=>d.siteKey===s.fbKey).length+')</button>').join('');
+}
+function dsPickSite(k){dsSite=k;dsRender();}
+function dsRenderDesks(){
+  const q=($('ds-q').value||'').trim().toLowerCase();
+  let rows=dsDesks.filter(d=>(dsSite==='all'||d.siteKey===dsSite)&&(!q||[d.id,d.user,d.location,d.monitorSn,d.monitorSn2,d.monitorSn3,d.monitorSn4,d.dockSn,d.dockMac,d.kbSn,d.notes].join(' ').toLowerCase().indexOf(q)>-1));
+  const siteOf=d=>dsSites.find(x=>x.fbKey===d.siteKey)||{};
+  const pmOf=d=>{if(d.monitors!==undefined&&d.monitors!==''&&d.monitors!==null)return +d.monitors;const v=siteOf(d).perMon;return v===undefined?1:v;};
+  const mc=Math.min(4,Math.max(1,...rows.map(pmOf)));
+  const monSel=d=>'<td><select class="ds-in" style="min-width:62px" onchange="dsSet(\''+d.fbKey+'\',\'monitors\',this.value)">'+[0,1,2,3,4].map(n=>'<option'+(n===pmOf(d)?' selected':'')+'>'+n+'</option>').join('')+'</select></td>';
+  const mons=d=>monSel(d)+[1,2,3,4].slice(0,mc).map(i=>{const f=i===1?'monitorSn':'monitorSn'+i;return i<=pmOf(d)?'<td><input class="ds-in" value="'+dsA(d[f]||'')+'" onchange="dsSet(\''+d.fbKey+'\',\''+f+'\',this.value)"></td>':'<td style="color:var(--mu)">—</td>';}).join('');
+  let h='<thead><tr><th>Desk</th><th>Status</th><th>User</th><th>Location / Area</th><th>Monitors</th>'+(mc===1?'<th>Monitor Serial</th>':[1,2,3,4].slice(0,mc).map(i=>'<th>Monitor '+i+' Serial</th>').join(''))+'<th>Dock Serial</th><th>Dock MAC</th><th>Keyboard Serial</th><th>Notes</th><th></th></tr></thead><tbody>';
+  if(!dsSites.length)h+='<tr><td colspan="10" class="mm-empty">No sites yet — click “＋ Add Site” and enter the number of desks.</td></tr>';
+  else if(!rows.length)h+='<tr><td colspan="10" class="mm-empty">No desks match.</td></tr>';
+  rows.forEach(d=>{
+    const inp=(f,w)=>'<td><input class="ds-in" style="'+(w?'min-width:'+w+'px':'')+'" value="'+dsA(d[f]||'')+'" onchange="dsSet(\''+d.fbKey+'\',\''+f+'\',this.value)"></td>';
+    const bad=dsOpenIssues().some(r=>r.desk===d.id);
+    h+='<tr><td class="dt"><b>'+X(d.id)+'</b>'+(bad?'<small class="ds-bad">⚠ issue</small>':'')+'</td>'
+     +'<td><select class="mm-st ds-st-'+d.status+'" id="ds-st-'+d.fbKey+'" onchange="dsSet(\''+d.fbKey+'\',\'status\',this.value)">'+['Available','Occupied','Unavailable'].map(o=>'<option'+(o===d.status?' selected':'')+'>'+o+'</option>').join('')+'</select></td>'
+     +inp('user',120)+inp('location',120)+mons(d)+inp('dockSn')+inp('dockMac')+inp('kbSn')+inp('notes',130)
+     +'<td><div class="mm-act"><button class="mm-ib" title="Report damaged item" onclick="dsRepOpen(null,\''+d.fbKey+'\')">🔧</button><button class="mm-ib" title="Delete desk" onclick="dsDeskDelete(\''+d.fbKey+'\')">🗑</button></div></td></tr>';
+  });
+  $('ds-tbl').innerHTML=h+'</tbody>';
+}
+async function dsSet(k,f,v){
+  const d=dsDesks.find(x=>x.fbKey===k);if(!d)return;
+  v=String(v).trim();if(f==='monitors')v=parseInt(v,10)||0;const body={};body[f]=v;
+  if(f==='user'){
+    if(v&&d.status==='Available')body.status='Occupied';
+    if(!v&&d.status==='Occupied')body.status='Available';
+  }
+  try{
+    await mmReq('assets/'+k,'PATCH',body);Object.assign(d,body);
+    if(body.status&&f!=='status'){const sel=$('ds-st-'+k);if(sel){sel.value=body.status;sel.className='mm-st ds-st-'+body.status;}}
+    if(f==='status'){const sel=$('ds-st-'+k);if(sel)sel.className='mm-st ds-st-'+v;}
+    if(f==='monitors'){dsRenderDesks();}
+    toast('Saved ✔');
+    const occ=dsDesks.filter(x=>x.status==='Occupied').length;
+  }catch(e){toast('❌ '+e.message);}
+}
+async function dsDeskDelete(k){
+  const d=dsDesks.find(x=>x.fbKey===k);if(!d)return;
+  if(!confirm('Delete desk '+d.id+'?'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Deleted');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+// ----- Sites
+function dsPreset(){
+  const v=$('ds-preset').value;if(!v)return;const p=v.split('|');$('ds-sname').value=p[0];$('ds-scode').value=p[1];$('ds-stype').value=(p[1]==='DXP')?'Office':'Site';
+}
+function dsSiteOpen(edit){
+  dsEditSiteKey=null;
+  $('ds-sttl').textContent='🏢 Add Site';$('ds-presetwrap').style.display='flex';$('ds-sdel').style.display='none';$('ds-snote').textContent='';
+  $('ds-preset').value='';$('ds-sname').value='';$('ds-scode').value='';$('ds-scode').disabled=false;$('ds-stype').value='Site';$('ds-scount').value=10;$('ds-smon').value=1;$('ds-sdock').value=1;$('ds-skb').value=1;
+  if(edit&&dsSite!=='all'){
+    const st=dsSites.find(x=>x.fbKey===dsSite);if(!st)return;
+    dsEditSiteKey=st.fbKey;
+    $('ds-sttl').textContent='✏️ Edit Site — '+st.code;$('ds-presetwrap').style.display='none';$('ds-sdel').style.display='inline-block';
+    $('ds-sname').value=st.name||'';$('ds-scode').value=st.code;$('ds-scode').disabled=true;
+    $('ds-scount').value=dsDesks.filter(d=>d.siteKey===st.fbKey).length;
+    $('ds-stype').value=st.siteType||'Site';$('ds-smon').value=st.perMon;$('ds-sdock').value=st.perDock;$('ds-skb').value=st.perKb;
+    $('ds-snote').textContent='Desks use this monitor number unless you change the Monitors box on a desk. Raising the count adds desks. Lowering it removes the last empty desks (desks with data are protected).';
+  }
+  $('ds-sov').classList.add('show');
+}
+async function dsSiteSave(){
+  const name=$('ds-sname').value.trim(),code=$('ds-scode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const count=parseInt($('ds-scount').value,10)||0;
+  if(!name||!code){toast('Enter site name and code');return;}
+  if(count<0||count>500){toast('Desks must be 0–500');return;}
+  const kit={perMon:parseInt($('ds-smon').value,10)||0,perDock:parseInt($('ds-sdock').value,10)||0,perKb:parseInt($('ds-skb').value,10)||0,siteType:$('ds-stype').value};
+  try{
+    const batch={};
+    let siteKey=dsEditSiteKey;
+    if(!siteKey){
+      if(dsSites.some(x=>x.code===code)){toast('Site code '+code+' already exists');return;}
+      siteKey='s_'+code;
+      batch[siteKey]=Object.assign({kind:'site',type:'Site',status:'Active',name:name,code:code,createdAt:Date.now()},kit);
+    }else{
+      batch[siteKey]=Object.assign({},dsSites.find(x=>x.fbKey===siteKey),kit,{name:name});delete batch[siteKey].fbKey;
+    }
+    const existing=dsDesks.filter(d=>d.siteKey===siteKey);
+    let maxNo=existing.reduce((m,d)=>Math.max(m,d.no||0),0);
+    const toAdd=count-existing.length;
+    if(toAdd<0){
+      const hasData=d=>!!(d.user||d.location||d.monitorSn||d.monitorSn2||d.monitorSn3||d.monitorSn4||d.dockSn||d.dockMac||d.kbSn||d.notes||d.status!=='Available');
+      const victims=existing.slice().sort((a,b)=>(b.no||0)-(a.no||0)).slice(0,-toAdd);
+      const used=victims.filter(hasData);
+      if(used.length){toast('Cannot reduce: '+used.map(d=>d.id).join(', ')+' already have data. Clear or delete them first.');return;}
+      if(!confirm('Remove '+victims.length+' empty desks ('+victims.map(d=>d.id).sort().join(', ')+')?'))return;
+      victims.forEach(d=>{batch[d.fbKey]=null;});
+    }
+    for(let i=1;i<=toAdd;i++){
+      const n=maxNo+i;
+      batch['d_'+code+'_'+dsPad(n)]={kind:'desk',type:'Desk',status:'Available',siteKey:siteKey,siteCode:code,siteName:name,no:n,id:code+'-'+dsPad(n),location:'',user:'',monitorSn:'',dockSn:'',dockMac:'',kbSn:'',notes:'',createdAt:Date.now()};
+    }
+    await mmReq('assets','PATCH',batch);
+    dsSite=siteKey;mmClose('ds-sov');
+    toast(dsEditSiteKey?(toAdd>0?'✅ Site updated, '+toAdd+' desks added':(toAdd<0?'✅ Site updated, '+(-toAdd)+' desks removed':'✅ Site updated')):'✅ '+name+' added with '+count+' desks');
+    await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+function dsSiteDeleteSel(){dsEditSiteKey=dsSite;dsSiteDelete();}
+async function dsSiteDelete(){
+  const st=dsSites.find(x=>x.fbKey===dsEditSiteKey);if(!st)return;
+  const ds=dsDesks.filter(d=>d.siteKey===st.fbKey);
+  if(!confirm('Delete site '+st.code+' and its '+ds.length+' desks?'))return;
+  try{
+    const batch={};batch[st.fbKey]=null;ds.forEach(d=>{batch[d.fbKey]=null;});
+    await mmReq('assets','PATCH',batch);dsSite='all';mmClose('ds-sov');toast('🗑 Site deleted');await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+// ----- Summary
+function dsRenderSummary(){
+  const issues=dsOpenIssues();
+  const cell=(need,filled,bad)=>need+' <span style="color:var(--mu);font-size:11px">· '+filled+' serial'+(bad?' · <span class="ds-bad">'+bad+' issue'+(bad>1?'s':'')+'</span>':'')+'</span>';
+  let h='<thead><tr><th>Site</th><th>Desks</th><th>Occupied</th><th>Available</th><th>Unavail.</th><th>Monitors needed</th><th>Docking needed</th><th>Keyboards needed</th></tr></thead><tbody>';
+  if(!dsSites.length)h+='<tr><td colspan="8" class="mm-empty">No sites yet.</td></tr>';
+  const T={d:0,o:0,a:0,u:0,m:0,mf:0,mi:0,k:0,kf:0,ki:0,dk:0,dkf:0,dki:0};
+  dsSites.forEach(s=>{
+    const ds=dsDesks.filter(d=>d.siteKey===s.fbKey);
+    const o=ds.filter(d=>d.status==='Occupied').length,a=ds.filter(d=>d.status==='Available').length,u=ds.filter(d=>d.status==='Unavailable').length;
+    const need=t=>ds.length*t;
+    const monNeed=ds.reduce((t,d)=>t+((d.monitors!==undefined&&d.monitors!==''&&d.monitors!==null)?+d.monitors:(s.perMon===undefined?1:s.perMon)),0);
+    const bad=ty=>issues.filter(r=>r.siteCode===s.code&&r.type===ty).length;
+    const mf=ds.reduce((t,d)=>t+[d.monitorSn,d.monitorSn2,d.monitorSn3,d.monitorSn4].filter(Boolean).length,0),dkf=ds.filter(d=>d.dockSn||d.dockMac).length,kf=ds.filter(d=>d.kbSn).length;
+    h+='<tr><td><b>'+X(s.code)+'</b> <span style="color:var(--mu)">'+X(s.name)+'</span></td><td><b>'+ds.length+'</b></td><td>'+o+'</td><td>'+a+'</td><td>'+u+'</td>'
+     +'<td>'+cell(monNeed,mf,bad('Monitor'))+'</td><td>'+cell(need(s.perDock),dkf,bad('Docking Station'))+'</td><td>'+cell(need(s.perKb),kf,bad('Keyboard'))+'</td></tr>';
+    T.d+=ds.length;T.o+=o;T.a+=a;T.u+=u;T.m+=monNeed;T.mf+=mf;T.mi+=bad('Monitor');T.dk+=need(s.perDock);T.dkf+=dkf;T.dki+=bad('Docking Station');T.k+=need(s.perKb);T.kf+=kf;T.ki+=bad('Keyboard');
+  });
+  if(dsSites.length)h+='<tr style="background:var(--sf2)"><td><b>TOTAL</b></td><td><b>'+T.d+'</b></td><td><b>'+T.o+'</b></td><td><b>'+T.a+'</b></td><td><b>'+T.u+'</b></td><td><b>'+cell(T.m,T.mf,T.mi)+'</b></td><td><b>'+cell(T.dk,T.dkf,T.dki)+'</b></td><td><b>'+cell(T.k,T.kf,T.ki)+'</b></td></tr>';
+  $('ds-stbl').innerHTML=h+'</tbody>';
+}
+// ----- Repairs
+const DS_RSTAT=['Damaged','Under repair','Repaired','Scrapped'];
+function dsRFilter(f){dsRF=f;dsRenderRepairs();astRenderViews('');}
+function dsRenderRepairs(){dsRepTo('ds-rpills','ds-rtbl','');}
+function dsSiteMatch(t){t=(t||'').trim().toLowerCase();if(!t)return '';const m=dsSites.find(x=>x.code.toLowerCase()===t||(x.name||'').toLowerCase()===t);return m?m.code:'';}
+function dsRepTo(pid,tid,ty){
+  $(pid).innerHTML=['all'].concat(DS_RSTAT).map(f=>'<button class="mm-pill'+(dsRF===f?' on':'')+'" onclick="dsRFilter(\''+f+'\')">'+(f==='all'?'All ('+dsRepairs.length+')':f+' ('+dsRepairs.filter(r=>r.status===f).length+')')+'</button>').join('');
+  const rows=dsRepairs.filter(r=>(dsRF==='all'||r.status===dsRF)&&(!ty||(r.itemType||r.type)===ty));
+  let h='<thead><tr><th>Reported</th><th>Item</th><th>Serial / Tag</th><th>Site / Desk</th><th>User</th><th>Issue</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="8" class="mm-empty">'+(dsRepairs.length?'Nothing in this status.':'No damaged or repair items. Use “＋ Report Issue”, or 🔧 on a desk.')+'</td></tr>';
+  rows.forEach(r=>{
+    h+='<tr><td class="dt">'+X(mmFmt(r.dateReported))+'<small>'+X(mmDay(r.dateReported).slice(0,3))+'</small></td><td><b>'+X(r.itemType||r.type)+'</b></td><td class="dt">'+X(r.serial||'')+'</td>'
+     +'<td>'+X(r.siteCode||'')+(r.desk?' · <b>'+X(r.desk)+'</b>':'')+'</td><td>'+X(r.user||'')+'</td>'
+     +'<td>'+X(r.issue||'')+(r.notes?'<div class="mm-upd">'+X(r.notes)+'</div>':'')+'</td>'
+     +'<td><select class="mm-st '+mmCls(r.status)+'" onchange="dsRepStatus(\''+r.fbKey+'\',this.value)">'+DS_RSTAT.map(o=>'<option'+(o===r.status?' selected':'')+'>'+o+'</option>').join('')+'</select><div class="mm-upd">updated '+X(mmFmt(r.dateUpdated||r.dateReported))+'</div></td>'
+     +'<td><div class="mm-act"><button class="mm-ib" title="Edit" onclick="dsRepOpen(\''+r.fbKey+'\')">✏️</button><button class="mm-ib" title="Delete" onclick="dsRepDelete(\''+r.fbKey+'\')">🗑</button></div></td></tr>';
+  });
+  $(tid).innerHTML=h+'</tbody>';
+}
+async function dsRepStatus(k,v){
+  try{await mmReq('assets/'+k,'PATCH',{status:v,dateUpdated:mmToday()});toast('Status → '+v);await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+function dsRepOpen(k,deskKey,assetKey){
+  dsEditRepair=k||null;
+  const r=k?dsRepairs.find(x=>x.fbKey===k):null;
+  const d=deskKey?dsDesks.find(x=>x.fbKey===deskKey):null;
+  const as_=assetKey?astItems.find(x=>x.fbKey===assetKey):null;
+  const sc=r?r.siteCode:(d?d.siteCode:(as_?dsSiteMatch(as_.dept):''));
+  $('ds-rttl').textContent=r?'✏️ Edit Damaged / Repair Item':'🔧 Report Damaged Item';
+  const t=r?(r.itemType||'Monitor'):(as_?as_.type:'Monitor');
+  $('ds-rtype').innerHTML=AST_TYPES.map(o=>'<option'+(o===t?' selected':'')+'>'+o+'</option>').join('');
+  $('ds-rsite').innerHTML='<option value="">—</option>'+dsSites.map(s=>'<option value="'+dsA(s.code)+'"'+(sc===s.code?' selected':'')+'>'+X(s.code)+' · '+X(s.name)+'</option>').join('');
+  $('ds-rsn').value=r?r.serial||'':(d?d.monitorSn||'':(as_?as_.serial||as_.tag||'':''));
+  $('ds-rdesk').value=r?r.desk||'':(d?d.id:'');
+  $('ds-ruser').value=r?r.user||'':(d?d.user||'':(as_?as_.user||'':''));
+  $('ds-rstat').value=r?r.status:'Damaged';
+  $('ds-rissue').value=r?r.issue||'':'';
+  $('ds-rdate').value=r?r.dateReported||mmToday():mmToday();
+  $('ds-rnotes').value=r?r.notes||'':'';
+  $('ds-rov').classList.add('show');
+}
+async function dsRepSave(){
+  const old=dsEditRepair?dsRepairs.find(x=>x.fbKey===dsEditRepair):null;
+  const body={kind:'repair',type:'Repair',itemType:$('ds-rtype').value,serial:$('ds-rsn').value.trim(),siteCode:$('ds-rsite').value,desk:$('ds-rdesk').value.trim(),user:$('ds-ruser').value.trim(),
+    status:$('ds-rstat').value,issue:$('ds-rissue').value.trim(),dateReported:$('ds-rdate').value||mmToday(),notes:$('ds-rnotes').value.trim(),dateUpdated:(old&&old.status===$('ds-rstat').value)?(old.dateUpdated||mmToday()):mmToday()};
+  body.type=body.itemType;
+  if(!body.issue&&!body.serial){toast('Describe the issue or add a serial');return;}
+  try{
+    if(dsEditRepair)await mmReq('assets/'+dsEditRepair,'PATCH',body);
+    else{body.createdAt=Date.now();await mmReq('assets','POST',body);}
+    mmClose('ds-rov');toast('✅ Saved');await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+async function dsRepDelete(k){
+  if(!confirm('Delete this record?'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Deleted');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+
+
+// ===================== TAB REORDER =====================
+let tbEdit=false,tbDrag=null;
+function tbLS(v){try{if(v===undefined)return localStorage.getItem('dxTabOrder');localStorage.setItem('dxTabOrder',v);}catch(e){return null;}}
+function tbSave(){const o=[].slice.call(document.querySelectorAll('.tabs .tbtn[data-tab]')).map(b=>b.dataset.tab);tbLS(JSON.stringify(o));}
+function tbApply(){
+  const bar=document.querySelector('.tabs'),ord=$('tb-ord');let order=[];
+  try{order=JSON.parse(tbLS()||'[]');}catch(e){}
+  order.forEach(t=>{const b=bar.querySelector('.tbtn[data-tab="'+t+'"]');if(b)bar.insertBefore(b,ord);});
+  const missing=[].slice.call(bar.querySelectorAll('.tbtn[data-tab]')).filter(b=>order.indexOf(b.dataset.tab)<0&&order.length);
+  missing.forEach(b=>bar.insertBefore(b,ord));
+}
+function tbToggle(){
+  tbEdit=!tbEdit;const bar=document.querySelector('.tabs');
+  bar.classList.toggle('tb-edit',tbEdit);$('tb-ord').textContent=tbEdit?'✔ Done':'⇄';$('tb-ord').style.opacity=tbEdit?1:'';
+  [].slice.call(bar.querySelectorAll('.tbtn[data-tab]')).forEach(b=>{
+    b.draggable=tbEdit;
+    [].slice.call(b.querySelectorAll('.tb-arr')).forEach(a=>a.remove());
+    if(tbEdit){
+      const l=document.createElement('span');l.className='tb-arr';l.textContent='◀';l.dataset.dir='-1';
+      const r=document.createElement('span');r.className='tb-arr';r.textContent='▶';r.dataset.dir='1';
+      b.insertBefore(l,b.firstChild);b.appendChild(r);
+    }
+  });
+  if(tbEdit)toast('Drag tabs or use ◀ ▶, then press Done');else toast('Tab order saved ✔');
+}
+function tbMove(btn,dir){
+  const bar=document.querySelector('.tabs');const all=[].slice.call(bar.querySelectorAll('.tbtn[data-tab]'));
+  const i=all.indexOf(btn),j=i+dir;if(j<0||j>=all.length)return;
+  if(dir<0)bar.insertBefore(btn,all[j]);else bar.insertBefore(all[j],btn);
+  tbSave();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  tbApply();
+  const bar=document.querySelector('.tabs');
+  bar.addEventListener('click',e=>{
+    if(!tbEdit)return;
+    const a=e.target.closest('.tb-arr');
+    if(a){tbMove(a.closest('.tbtn'),parseInt(a.dataset.dir,10));}
+    if(!e.target.closest('#tb-ord')){e.stopPropagation();e.preventDefault();}
+  },true);
+  bar.addEventListener('dragstart',e=>{if(!tbEdit)return;const b=e.target.closest('.tbtn[data-tab]');if(!b)return;tbDrag=b;try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',b.dataset.tab);}catch(x){}});
+  bar.addEventListener('dragover',e=>{if(!tbEdit||!tbDrag)return;e.preventDefault();const t=e.target.closest('.tbtn[data-tab]');bar.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));if(t&&t!==tbDrag)t.classList.add('dragover');});
+  bar.addEventListener('drop',e=>{if(!tbEdit||!tbDrag)return;e.preventDefault();const t=e.target.closest('.tbtn[data-tab]');bar.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));if(t&&t!==tbDrag){bar.insertBefore(tbDrag,t);tbSave();}tbDrag=null;});
+  bar.addEventListener('dragend',()=>{tbDrag=null;bar.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));});
+});
+
+
+// ===================== SERVER & STORE =====================
+const INF_CATS=['Server','Switch','Firewall / Router','NAS / Storage','DAS / Backup','UPS','Rack / Cabinet','Access Point','CCTV / NVR','Printer','Cables & Accessories','Spare Part','Software / License','Other'];
+let infEdit=null, infCat='all';
+function infCatPick(c){infCat=(infCat===c)?'all':c;infRender();}
+function infRender(){
+  if(!$('inf-tbl'))return;
+  const q=($('inf-q').value||'').trim().toLowerCase(),loc=$('inf-loc').value;
+  // location dropdown
+  const locs=[];infItems.forEach(i=>{const l=((i.site||'')+(i.location?' · '+i.location:'')).trim();if(l&&locs.indexOf(l)<0)locs.push(l);});locs.sort();
+  const cur=$('inf-loc').value;
+  $('inf-loc').innerHTML='<option value="">All locations ('+locs.length+')</option>'+locs.map(l=>'<option'+(l===cur?' selected':'')+'>'+X(l)+'</option>').join('');
+  const qtyOf=a=>+a.qty||1;
+  const total=infItems.reduce((t,a)=>t+qtyOf(a),0);
+  const now=new Date();now.setHours(0,0,0,0);
+  const soon=infItems.filter(a=>a.warranty&&(new Date(a.warranty+'T00:00:00')-now)/864e5<=90&&(new Date(a.warranty+'T00:00:00')-now)/864e5>=0).length;
+  const exp=infItems.filter(a=>a.warranty&&(new Date(a.warranty+'T00:00:00')-now)<0&&a.status!=='Decommissioned').length;
+  $('inf-kpis').innerHTML='<div class="mm-kpi"><b>'+infItems.length+'</b><span>Records</span></div><div class="mm-kpi"><b>'+total+'</b><span>Total units</span></div><div class="mm-kpi"><b>'+locs.length+'</b><span>Locations</span></div><div class="mm-kpi"><b'+(soon?' style="color:var(--warn)"':'')+'>'+soon+'</b><span>Warranty ≤ 90 days</span></div><div class="mm-kpi"><b'+(exp?' style="color:var(--danger)"':'')+'>'+exp+'</b><span>Warranty expired</span></div>';
+  const cc={};INF_CATS.forEach(c=>cc[c]={r:0,u:0});infItems.forEach(a=>{const c=a.type||'Other';cc[c]=cc[c]||{r:0,u:0};cc[c].r++;cc[c].u+=qtyOf(a);});
+  $('inf-cats').innerHTML=Object.keys(cc).map(c=>'<button class="ast-t'+(infCat===c?' on':'')+(cc[c].r?'':' zero')+'" data-t="'+dsA(c)+'" onclick="infCatPick(this.dataset.t)"><span>'+X(c)+'</span><b>'+cc[c].u+'</b><small>'+cc[c].r+' record'+(cc[c].r===1?'':'s')+'</small></button>').join('');
+  const rows=infItems.filter(a=>(infCat==='all'||(a.type||'Other')===infCat)&&(!loc||((a.site||'')+(a.location?' · '+a.location:'')).trim()===loc)&&(!q||[a.name,a.model,a.type,a.site,a.location,a.serial,a.ip,a.notes].join(' ').toLowerCase().indexOf(q)>-1));
+  let h='<thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Site / Location</th><th>Serial</th><th>IP / MAC</th><th>Warranty</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="9" class="mm-empty">'+(infItems.length?'No items match.':'Nothing recorded yet — click “＋ Add Item” and note down your servers, network gear and spare stock with where they are kept.')+'</td></tr>';
+  rows.forEach(a=>{
+    let war='—';
+    if(a.warranty){const dd=Math.round((new Date(a.warranty+'T00:00:00')-now)/864e5);war=X(mmFmt(a.warranty))+'<small class="'+(dd<0?'ds-bad':(dd<=90?'ds-bad':'ds-okc'))+'">'+(dd<0?'expired '+(-dd)+'d ago':dd+' days left')+'</small>';}
+    h+='<tr><td><b>'+hi(a.name,q)+'</b><div style="color:var(--mu);font-size:12px">'+hi(a.model||'',q)+'</div>'+(a.notes?'<div class="mm-upd">'+hi(a.notes,q)+'</div>':'')+'</td><td>'+X(a.type||'')+'</td><td><b>'+qtyOf(a)+'</b></td>'
+     +'<td>'+hi(a.site||'',q)+(a.location?'<div style="color:var(--mu);font-size:12px">'+hi(a.location,q)+'</div>':'')+'</td><td class="dt">'+hi(a.serial||'',q)+'</td><td class="dt">'+hi(a.ip||'',q)+'</td><td class="dt">'+war+'</td>'
+     +'<td><span class="mm-st '+(a.status==='Active'?'Assigned':(a.status==='Faulty'?'Damaged':(a.status==='Decommissioned'?'Scrapped':'Done')))+'" style="display:inline-block">'+X(a.status||'')+'</span></td>'
+     +'<td><div class="mm-act"><button class="mm-ib" title="Edit" onclick="infOpen(\''+a.fbKey+'\')">✏️</button><button class="mm-ib" title="Delete" onclick="infDelete(\''+a.fbKey+'\')">🗑</button></div></td></tr>';
+  });
+  $('inf-tbl').innerHTML=h+'</tbody>';
+}
+function infOpen(k){
+  infEdit=k||null;const a=k?infItems.find(x=>x.fbKey===k):null;
+  $('inf-ttl').textContent=a?'✏️ Edit Item':'🗄 Add Item';
+  const c=a?(a.type||'Other'):(infCat!=='all'?infCat:'Server');
+  $('inf-cat').innerHTML=INF_CATS.map(o=>'<option'+(o===c?' selected':'')+'>'+o+'</option>').join('');
+  $('inf-st').value=a?a.status||'Active':'Active';
+  $('inf-name').value=a?a.name||'':'';$('inf-model').value=a?a.model||'':'';$('inf-qty').value=a?(a.qty||1):1;
+  $('inf-site').value=a?a.site||'':'';$('inf-loc2').value=a?a.location||'':'';$('inf-sn').value=a?a.serial||'':'';$('inf-ip').value=a?a.ip||'':'';
+  $('inf-war').value=a?a.warranty||'':'';$('inf-notes').value=a?a.notes||'':'';
+  $('inf-ov').classList.add('show');
+}
+async function infSave(){
+  const name=$('inf-name').value.trim();if(!name){toast('Enter a name');return;}
+  const body={kind:'infra',type:$('inf-cat').value,status:$('inf-st').value,name:name,model:$('inf-model').value.trim(),qty:parseInt($('inf-qty').value,10)||1,site:$('inf-site').value.trim(),location:$('inf-loc2').value.trim(),serial:$('inf-sn').value.trim(),ip:$('inf-ip').value.trim(),warranty:$('inf-war').value,notes:$('inf-notes').value.trim()};
+  try{
+    if(infEdit)await mmReq('assets/'+infEdit,'PATCH',body);else{body.createdAt=Date.now();await mmReq('assets','POST',body);}
+    mmClose('inf-ov');toast('✅ Saved');await astLoad();
+  }catch(e){toast('❌ '+e.message);}
+}
+async function infDelete(k){
+  if(!confirm('Delete this item?'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Deleted');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+// open the last-used tab (default: My Tasks)
+document.addEventListener('DOMContentLoaded',()=>{
+  let t='mytasks';try{t=localStorage.getItem('dxLastTab')||'mytasks';}catch(e){}
+  if(!$('panel-'+t))t='mytasks';
+  goTab(t);
+});
+
+
+// ===================== RESTORE =====================
+let bkData=null;
+const BK_PATH={tasks:'tasks',mytasks:'mytasks',itmeetings:'itmeetings',itpoints:'itpoints',assets:'assets',stock:'assets',sites:'assets',desks:'assets',repairs:'assets',infra:'assets',users:'assets',notes:'assets'};
+const BK_LABEL={tasks:'IT tasks',mytasks:'My tasks',itmeetings:'meetings',itpoints:'meeting points',assets:'assigned assets',stock:'stock entries',sites:'sites',desks:'desks',repairs:'damaged / repair records',infra:'server & store items',users:'user types',notes:'change notes'};
+const BK_SHEET={'IT Tasks':'tasks','My Tasks':'mytasks','Meetings':'itmeetings','Meeting Points':'itpoints','Assets':'assets','Assets & Stock':'assets','Stock Log':'stock','Sites':'sites','Desks':'desks','Damaged & Repair':'repairs','Server & Store':'infra','Users':'users','Change Notes':'notes'};
+function bkPick(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  const rd=new FileReader();
+  const done=d=>{
+    const keys=Object.keys(d).filter(k=>BK_PATH[k]&&Array.isArray(d[k])&&d[k].length);
+    if(!keys.length){toast('❌ No backup data found in that file');return;}
+    bkData=d;
+    $('bk-info').innerHTML='<b>'+X(f.name)+'</b> contains:<br>'+keys.map(k=>'• '+d[k].length+' '+BK_LABEL[k]).join('<br>');
+    $('bk-ov').classList.add('show');
+  };
+  if(/\.json$/i.test(f.name)){
+    rd.onload=()=>{try{done(JSON.parse(rd.result));}catch(e){toast('❌ Not a valid backup file');}};rd.readAsText(f);
+  }else{
+    if(typeof XLSX==='undefined'){toast('❌ Excel library not loaded — use the .json backup');return;}
+    rd.onload=()=>{try{
+      const wb=XLSX.read(rd.result,{type:'array'});const d={};
+      wb.SheetNames.forEach(n=>{const k=BK_SHEET[n];if(!k)return;const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:undefined}).filter(r=>Object.keys(r).length);d[k]=(d[k]||[]).concat(rows);});
+      done(d);
+    }catch(e){toast('❌ Could not read file: '+e.message);}};rd.readAsArrayBuffer(f);
+  }
+}
+async function bkRestore(){
+  if(!bkData)return;const btn=$('bk-go');btn.disabled=true;btn.textContent='Restoring…';
+  try{
+    const byPath={};let n=0;
+    Object.keys(bkData).forEach(k=>{
+      if(!BK_PATH[k]||!Array.isArray(bkData[k]))return;
+      const path=BK_PATH[k];byPath[path]=byPath[path]||{};
+      bkData[k].forEach((row,i)=>{
+        const o=Object.assign({},row);const key=o.fbKey||('r_'+Date.now().toString(36)+'_'+k+'_'+i);delete o.fbKey;
+        Object.keys(o).forEach(f=>{if(o[f]===undefined||o[f]===null)delete o[f];});
+        byPath[path][key]=o;n++;
+      });
+    });
+    for(const path of Object.keys(byPath)){
+      const keys=Object.keys(byPath[path]);
+      for(let i=0;i<keys.length;i+=200){
+        const chunk={};keys.slice(i,i+200).forEach(k=>{chunk[k]=byPath[path][k];});
+        await mmReq(path,'PATCH',chunk);
+      }
+    }
+    mmClose('bk-ov');toast('✅ Restored '+n+' records');bkData=null;
+    try{if(typeof fetchTasks==='function')await fetchTasks();}catch(e){}
+    await astLoad();
+  }catch(e){toast('❌ Restore failed: '+e.message);}
+  btn.disabled=false;btn.textContent='Restore Now';
+}
+
+
+// ===================== USERS + OVERVIEW =====================
+const USR_TYPES=['Dixstone','Perenco','External','Functional'];
+function usrKey(n){return String(n||'').trim().replace(/\s+/g,' ').toLowerCase();}
+function usrSlug(n){return 'u_'+usrKey(n).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60);}
+function usrBuild(){
+  const m={};
+  const get=(name)=>{const k=usrKey(name);if(!k)return null;return m[k]=m[k]||{key:k,name:String(name).trim().replace(/\s+/g,' '),type:'',sites:{},open:0,types:{},desks:[],rec:null};};
+  usrRecs.forEach(r=>{const u=get(r.name);if(!u)return;u.rec=r;u.name=r.name;u.type=r.userType||'';if(r.site)u.sites[r.site]=1;if(Array.isArray(r.sites))r.sites.forEach(c=>{u.sites[c]=1;});});
+  astItems.forEach(a=>{const u=get(a.user);if(!u)return;const sc=dsSiteMatch(a.dept);if(sc)u.sites[sc]=1;else if(a.dept)u.sites[a.dept]=1;if(!a.dateReturned){u.open++;u.types[a.type]=(u.types[a.type]||0)+1;}});
+  dsDesks.forEach(d=>{const u=get(d.user);if(!u)return;if(d.siteCode)u.sites[d.siteCode]=1;u.desks.push(d.id);});
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>a.name.localeCompare(b.name));
+}
+let usrFilterType='all';
+function usrRender(){
+  if(!$('usr-tbl'))return;
+  const all=usrBuild();const q=($('usr-q').value||'').trim().toLowerCase();
+  const cnt={};USR_TYPES.forEach(t=>cnt[t]=0);cnt['Not set']=0;
+  all.forEach(u=>{cnt[u.type&&cnt[u.type]!==undefined?u.type:'Not set']++;});
+  $('usr-kpis').innerHTML='<div class="mm-kpi" style="cursor:pointer" onclick="usrPick(\'all\')"><b>'+all.length+'</b><span>Total users</span></div>'+USR_TYPES.concat(['Not set']).map(t=>'<div class="mm-kpi" style="cursor:pointer'+(usrFilterType===t?';border-color:var(--navy)':'')+'" onclick="usrPick(\''+t+'\')"><b'+(t==='Not set'&&cnt[t]?' style="color:var(--warn)"':'')+'>'+cnt[t]+'</b><span>'+t+'</span></div>').join('');
+  const rows=all.filter(u=>(usrFilterType==='all'||(u.type||'Not set')===usrFilterType)&&(!q||(u.name+' '+Object.keys(u.sites).join(' ')+' '+u.type).toLowerCase().indexOf(q)>-1));
+  let h='<thead><tr><th>#</th><th>Name</th><th>Type</th><th>Site(s)</th><th>Assets now</th><th>Desk</th><th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="7" class="mm-empty">'+(all.length?'No users match.':'No users yet. Names appear here automatically when you add assets or desk users, or use “＋ Add User”.')+'</td></tr>';
+  rows.forEach((u,i)=>{
+    h+='<tr><td class="num">'+(i+1)+'</td><td><b>'+hi(u.name,q)+'</b></td>'
+     +'<td><select class="mm-st '+(u.type?'Assigned':'Pending')+'" onchange="usrSetType(this.dataset.k,this.value)" data-k="'+dsA(u.key)+'"><option value="">— not set —</option>'+USR_TYPES.map(t=>'<option'+(u.type===t?' selected':'')+'>'+t+'</option>').join('')+'</select></td>'
+     +'<td>'+(Object.keys(u.sites).map(x=>'<span class="ov-chip">'+X(x)+'</span>').join(' ')||'—')+' <button class="mm-ib" style="width:26px;height:26px" title="Edit sites" onclick="usrSitesOpen(this.dataset.k)" data-k="'+dsA(u.key)+'">📍</button></td>'
+     +'<td>'+(u.open?'<b>'+u.open+'</b> <span style="color:var(--mu);font-size:12px">'+Object.keys(u.types).map(t=>X(t)+(u.types[t]>1?' ×'+u.types[t]:'')).join(', ')+'</span>':'—')+'</td>'
+     +'<td class="dt">'+(u.desks.map(X).join(', ')||'—')+'</td>'
+     +'<td>'+(u.rec?'<div class="mm-act"><button class="mm-ib" title="Remove type / manual entry" onclick="usrDelete(\''+u.rec.fbKey+'\')">🗑</button></div>':'')+'</td></tr>';
+  });
+  $('usr-tbl').innerHTML=h+'</tbody>';
+}
+function usrPick(t){usrFilterType=(usrFilterType===t)?'all':t;usrRender();}
+async function usrSetType(key,val){
+  const u=usrBuild().find(x=>x.key===key);if(!u)return;
+  const id=u.rec?u.rec.fbKey:usrSlug(u.name);
+  const body=Object.assign({},u.rec||{},{kind:'user',type:'User',status:'Active',name:u.name,userType:val,createdAt:(u.rec&&u.rec.createdAt)||Date.now()});delete body.fbKey;
+  try{const b={};b[id]=body;await mmReq('assets','PATCH',b);
+    const ex=usrRecs.find(r=>r.fbKey===id);if(ex)Object.assign(ex,body);else usrRecs.push(Object.assign({fbKey:id},body));
+    ovRender();usrRender();toast('Saved ✔');}catch(e){toast('❌ '+e.message);}
+}
+async function usrDelete(k){
+  if(!confirm('Remove this user entry? (Names that still appear in assets or desks will stay in the list, with type not set.)'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Removed');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+function usrOpen(){
+  $('usr-name').value='';
+  $('usr-type').innerHTML='<option value="">— not set —</option>'+USR_TYPES.map(t=>'<option>'+t+'</option>').join('');
+  $('usr-site').innerHTML=usrChecks([]);
+  $('usr-ov').classList.add('show');$('usr-name').focus();
+}
+async function usrSave(){
+  const name=$('usr-name').value.trim().replace(/\s+/g,' ');if(!name){toast('Enter a name');return;}
+  const id=usrSlug(name);const b={};
+  b[id]={kind:'user',type:'User',status:'Active',name:name,userType:$('usr-type').value,sites:usrChecked('usr-site'),createdAt:Date.now()};
+  try{await mmReq('assets','PATCH',b);mmClose('usr-ov');toast('✅ User added');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+// ---- Overview band
+function ovToggle(){
+  const b=$('ov-b'),hide=b.style.display!=='none';b.style.display=hide?'none':'grid';$('ov-t').textContent=hide?'Show ▾':'Hide ▴';
+  try{localStorage.setItem('dxOvHidden',hide?'1':'0');}catch(e){}
+}
+function ovRender(){
+  if(!$('ov-b'))return;
+  const users=usrBuild();const total=users.length;
+  const tc={};USR_TYPES.forEach(t=>tc[t]=0);let notSet=0;
+  users.forEach(u=>{if(u.type&&tc[u.type]!==undefined)tc[u.type]++;else notSet++;});
+  // users per site
+  const perSite={};dsSites.forEach(x=>{perSite[x.code]=0;});let unplaced=0;
+  users.forEach(u=>{const ks=Object.keys(u.sites);if(!ks.length){unplaced++;return;}ks.forEach(k=>{perSite[k]=(perSite[k]||0)+1;});});
+  const offices=dsSites.filter(x=>x.siteType==='Office'),sitesOnly=dsSites.filter(x=>x.siteType!=='Office');
+  const chip=(code,n,off)=>'<span class="ov-chip'+(off?' off':'')+'">'+X(code)+(off?' · Office':'')+'<b>'+n+'</b></span>';
+  // items
+  const phys={},stk={};
+  astItems.forEach(a=>{const t=a.type||'Other';const id=(a.serial||a.tag||'').trim().toLowerCase();(phys[t]=phys[t]||{})[id?t+'|'+id:a.fbKey]=1;});
+  astStock.forEach(a=>{const t=a.type||'Other';stk[t]=(stk[t]||0)+(+a.qty||0);});
+  const withUsers=astItems.filter(a=>!a.dateReturned).length;
+  const types={};Object.keys(phys).concat(Object.keys(stk)).forEach(t=>{types[t]=1;});
+  let assetTotal=0;Object.keys(types).forEach(t=>{assetTotal+=Math.max(stk[t]||0,Object.keys(phys[t]||{}).length,astItems.filter(a=>(a.type||'Other')===t&&!a.dateReturned).length);});
+  const infraUnits=infItems.reduce((t,a)=>t+(+a.qty||1),0);
+  const occ=dsDesks.filter(d=>d.status==='Occupied').length,issues=dsOpenIssues().length;
+  const warnSoon=infItems.filter(a=>a.warranty&&a.status!=='Decommissioned'&&((new Date(a.warranty+'T00:00:00')-new Date())/864e5)<=90).length;
+  $('ov-b').innerHTML=
+   '<div class="ov-c"><h5>Users</h5><div class="ov-big">'+total+'<span class="ov-sub">total</span></div><div class="ov-chips">'+USR_TYPES.map(t=>'<span class="ov-chip">'+t+'<b>'+tc[t]+'</b></span>').join('')+(notSet?'<span class="ov-chip warn">Not set<b>'+notSet+'</b></span>':'')+'</div></div>'
+  +'<div class="ov-c"><h5>Sites &amp; offices</h5><div class="ov-big">'+dsSites.length+'<span class="ov-sub">'+offices.length+' office'+(offices.length===1?'':'s')+' · '+sitesOnly.length+' site'+(sitesOnly.length===1?'':'s')+'</span></div><div class="ov-chips">'
+     +(dsSites.length?offices.concat(sitesOnly).map(x=>chip(x.code,perSite[x.code]||0,x.siteType==='Office')).join('')+(unplaced?'<span class="ov-chip warn">No site<b>'+unplaced+'</b></span>':''):'<span class="ov-chip">Add sites in Desk Setup</span>')+'</div></div>'
+  +'<div class="ov-c"><h5>Items</h5><div class="ov-big">'+(assetTotal+infraUnits)+'<span class="ov-sub">total</span></div><div class="ov-chips"><span class="ov-chip">Assets<b>'+assetTotal+'</b></span><span class="ov-chip">With users<b>'+withUsers+'</b></span><span class="ov-chip">In stock<b>'+Math.max(0,assetTotal-withUsers)+'</b></span><span class="ov-chip">Server &amp; Store<b>'+infraUnits+'</b></span></div></div>'
+  +'<div class="ov-c"><h5>Desks &amp; issues</h5><div class="ov-big">'+dsDesks.length+'<span class="ov-sub">desks · '+occ+' occupied</span></div><div class="ov-chips"><span class="ov-chip'+(issues?' warn':'')+'">Damaged / repair<b>'+issues+'</b></span><span class="ov-chip'+(warnSoon?' warn':'')+'">Warranty ≤ 90d / expired<b>'+warnSoon+'</b></span></div></div>';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  try{if(localStorage.getItem('dxOvHidden')==='1'){$('ov-b').style.display='none';$('ov-t').textContent='Show ▾';}}catch(e){}
+  astLoad();
+});
+
+
+function usrChecks(sel){
+  if(!dsSites.length)return '<span style="font-size:12px;color:var(--mu)">Add sites in Desk Setup first.</span>';
+  return dsSites.map(x=>'<label class="mm-chk"><input type="checkbox" value="'+dsA(x.code)+'"'+(sel.indexOf(x.code)>-1?' checked':'')+'> '+X(x.code)+' · '+X(x.name)+'</label>').join('');
+}
+function usrChecked(id){return [].slice.call($(id).querySelectorAll('input:checked')).map(i=>i.value);}
+let usrSitesKey=null;
+function usrSitesOpen(key){
+  const u=usrBuild().find(x=>x.key===key);if(!u)return;usrSitesKey=key;
+  $('usr-sttl').textContent='📍 Sites — '+u.name;
+  $('usr-schecks').innerHTML=usrChecks(Object.keys(u.sites));
+  $('usr-sov').classList.add('show');
+}
+async function usrSitesSave(){
+  const u=usrBuild().find(x=>x.key===usrSitesKey);if(!u)return;
+  const id=u.rec?u.rec.fbKey:usrSlug(u.name);
+  const body=Object.assign({},u.rec||{},{kind:'user',type:'User',status:'Active',name:u.name,userType:u.type||'',sites:usrChecked('usr-schecks'),createdAt:(u.rec&&u.rec.createdAt)||Date.now()});delete body.fbKey;
+  try{const b={};b[id]=body;await mmReq('assets','PATCH',b);mmClose('usr-sov');toast('Saved ✔');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+
+
+// ===================== CHANGE NOTES =====================
+const NT_AREAS=['General','Overview (top)','Task Follow-Up','My Tasks','IT Manager Meeting','Asset Tracker','Desk Setup','Server & Store','Users','Backup / Restore','Tabs / Layout'];
+let ntF='Open', ntEditKey=null;
+function ntFillAreas(id,sel){$(id).innerHTML=NT_AREAS.map(a=>'<option'+(a===sel?' selected':'')+'>'+X(a)+'</option>').join('');}
+function ntFilter(f){ntF=f;document.querySelectorAll('#panel-notes .mm-pill').forEach(b=>b.classList.toggle('on',b.dataset.f===f));ntRender();}
+function ntRender(){
+  if(!$('nt-tbl'))return;
+  if(!$('nt-area').options.length){
+    // default area = tab the user is working on most recently
+    ntFillAreas('nt-area','General');
+  }
+  const open=ntRecs.filter(n=>n.status!=='Done').length,done=ntRecs.length-open;
+  $('nt-kpis').innerHTML='<div class="mm-kpi"><b'+(open?' style="color:var(--warn)"':'')+'>'+open+'</b><span>Open</span></div><div class="mm-kpi"><b>'+done+'</b><span>Done</span></div><div class="mm-kpi"><b>'+ntRecs.length+'</b><span>Total notes</span></div>';
+  const q=($('nt-q').value||'').trim().toLowerCase();
+  const rows=ntRecs.filter(n=>(ntF==='all'||(ntF==='Done'?n.status==='Done':n.status!=='Done'))&&(!q||((n.text||'')+' '+(n.area||'')).toLowerCase().indexOf(q)>-1));
+  let h='<thead><tr><th>#</th><th>Date</th><th>Area</th><th>Note</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="7" class="mm-empty">'+(ntRecs.length?'Nothing here.':'No notes yet — add the first change above.')+'</td></tr>';
+  rows.forEach((n,i)=>{
+    h+='<tr><td class="num">'+(i+1)+'</td><td class="dt">'+X(mmFmt(n.date))+'<small>'+X(mmDay(n.date).slice(0,3))+'</small></td><td><span class="ov-chip">'+X(n.area||'General')+'</span></td>'
+     +'<td><div class="mm-cmt"'+(n.status==='Done'?' style="text-decoration:line-through;color:var(--mu)"':'')+'>'+hi(n.text,q)+'</div></td>'
+     +'<td><span class="mm-st '+(n.priority==='High'?'Damaged':(n.priority==='Low'?'Pending':'Assigned'))+'" style="display:inline-block">'+X(n.priority||'Normal')+'</span></td>'
+     +'<td><select class="mm-st '+(n.status==='Done'?'Done':'Pending')+'" onchange="ntQuick(\''+n.fbKey+'\',this.value)"><option'+(n.status!=='Done'?' selected':'')+'>Open</option><option'+(n.status==='Done'?' selected':'')+'>Done</option></select></td>'
+     +'<td><div class="mm-act"><button class="mm-ib" title="Edit" onclick="ntOpen(\''+n.fbKey+'\')">✏️</button><button class="mm-ib" title="Delete" onclick="ntDelete(\''+n.fbKey+'\')">🗑</button></div></td></tr>';
+  });
+  $('nt-tbl').innerHTML=h+'</tbody>';
+}
+async function ntAdd(){
+  const t=$('nt-text').value.trim();if(!t){toast('Type the change first');return;}
+  try{await mmReq('assets','POST',{kind:'note',type:'Note',status:'Open',area:$('nt-area').value,priority:$('nt-pri').value,text:t,date:mmToday(),createdAt:Date.now()});
+    $('nt-text').value='';toast('✅ Note added');await astLoad();$('nt-text').focus();}catch(e){toast('❌ '+e.message);}
+}
+async function ntQuick(k,v){
+  try{await mmReq('assets/'+k,'PATCH',{status:v});toast(v==='Done'?'✔ Marked done':'Re-opened');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+function ntOpen(k){
+  const n=ntRecs.find(x=>x.fbKey===k);if(!n)return;ntEditKey=k;
+  ntFillAreas('nt-earea',n.area||'General');$('nt-epri').value=n.priority||'Normal';$('nt-etext').value=n.text||'';$('nt-estat').value=n.status==='Done'?'Done':'Open';
+  $('nt-ov').classList.add('show');
+}
+async function ntSave(){
+  const t=$('nt-etext').value.trim();if(!t){toast('Note cannot be empty');return;}
+  try{await mmReq('assets/'+ntEditKey,'PATCH',{area:$('nt-earea').value,priority:$('nt-epri').value,text:t,status:$('nt-estat').value});mmClose('nt-ov');toast('✅ Saved');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+async function ntDelete(k){
+  if(!confirm('Delete this note?'))return;
+  try{await mmReq('assets/'+k,'DELETE');toast('🗑 Deleted');await astLoad();}catch(e){toast('❌ '+e.message);}
+}
+function ntCopy(){
+  const open=ntRecs.filter(n=>n.status!=='Done').slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  if(!open.length){toast('No open notes to copy');return;}
+  const byArea={};open.forEach(n=>{(byArea[n.area||'General']=byArea[n.area||'General']||[]).push(n);});
+  let txt='Dixstone IT tracker - changes needed ('+open.length+'):\n';
+  Object.keys(byArea).forEach(a=>{txt+='\n'+a+':\n';byArea[a].forEach((n,i)=>{txt+='  '+(i+1)+'. '+(n.priority==='High'?'[HIGH] ':'')+n.text.replace(/\n/g,' ')+'\n';});});
+  const done=()=>toast('📋 '+open.length+' notes copied — paste them to Claude');
+  try{navigator.clipboard.writeText(txt).then(done,()=>ntCopyFallback(txt,done));}catch(e){ntCopyFallback(txt,done);}
+}
+function ntCopyFallback(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){toast('Could not copy — select the notes manually');}ta.remove();
+}
+
+</script>
+</body>
+</html>
